@@ -64,13 +64,13 @@ const modules = [
 const sessions = [
   {
     id: 1,
-    month: 'November 2025',
+    month: 'January 2026',
     dates: [
-      { date: 'November 13', day: 'Thu' },
-      { date: 'November 20', day: 'Thu' },
-      { date: 'November 27', day: 'Thu' }
+      { date: 'January 15', day: 'Thu' },
+      { date: 'January 22', day: 'Thu' },
+      { date: 'January 29', day: 'Thu' }
     ],
-    timeslots: ['12:00–13:00 CET', '17:00–18:00 CET'],
+    timeslots: ['17:00–18:00 CET'],
     isPopular: true
   }
 ];
@@ -90,8 +90,8 @@ const testimonial = {
 };
 
 const heroInfo = [
-  { label: "Start Date", value: "November 13, 2025" },
-  { label: "Timeslots", value: "12:00–13:00 or 17:00–18:00 CET" },
+  { label: "Start Date", value: "January 15, 2026" },
+  { label: "Time", value: "17:00–18:00 CET" },
 ];
 
 const moduleLinks = [
@@ -114,7 +114,7 @@ const AICourse = () => (
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6 text-blue-900 leading-tight">Be Inspired <span className="block">By AI</span></h1>
           <p className="text-lg md:text-xl text-blue-800 mb-3 max-w-xl leading-relaxed">Develop your ideas further by using AI</p>
           <p className="text-lg md:text-xl text-blue-800 mb-3 max-w-xl leading-relaxed">Most of us know AI tools and have tried it. This course is for professionals who seek inspiration: What else can be done with AI? How can it fuel innovation? How can it save time in everyday tasks?</p>
-          <p className="text-lg md:text-xl text-blue-700 mb-8 max-w-xl leading-relaxed font-semibold">Be inspired and join our November course!</p>
+          <p className="text-lg md:text-xl text-blue-700 mb-8 max-w-xl leading-relaxed font-semibold">Be inspired and join our January course!</p>
           <div className="flex flex-wrap gap-4 mb-6">
             {heroInfo.map((item, i) => (
               <span key={i} className="inline-block bg-white/90 border border-blue-200 text-blue-900 text-sm md:text-base rounded-full px-5 py-2 font-semibold shadow-sm">
@@ -124,9 +124,9 @@ const AICourse = () => (
           </div>
           <DiscountBanner
             title="Early Bird: Save 25% on the full program"
-            description="Enroll before 30 November to lock in 25% off our upcoming sessions."
-            code="EB2025"
-            validity="Valid through 30 Nov 2025"
+            description="Enroll before 12 January to lock in 25% off our upcoming sessions."
+            code="EB2026"
+            validity="Valid until 12 Jan 2026"
             className="mt-2"
           />
         </div>
@@ -157,7 +157,7 @@ const AICourse = () => (
         <div className="bg-blue-50 rounded-xl p-6 border border-blue-100 flex flex-col items-center">
           <ClockIcon className="w-8 h-8 text-blue-400 mb-2" />
           <h4 className="text-lg font-semibold text-blue-800 mb-2">Format</h4>
-          <p className="text-base text-gray-700 leading-relaxed"><span className="font-bold">Three 1-hour modules</span>, each with 30 minutes of teaching and 30 minutes of practical exercises. <span className="font-bold">Two timeslots</span> per session.</p>
+          <p className="text-base text-gray-700 leading-relaxed"><span className="font-bold">Three 1-hour modules</span>, each with 30 minutes of teaching and 30 minutes of practical exercises.</p>
         </div>
         <div className="bg-blue-50 rounded-xl p-6 border border-blue-100 flex flex-col items-center">
           <CheckCircleIcon className="w-8 h-8 text-green-500 mb-2" />
@@ -310,7 +310,7 @@ const AICourse = () => (
 
                 {/* Time Options */}
                 <div className="mb-4">
-                  <p className="text-sm font-medium text-gray-700 mb-2">Choose your timeslot after enrollment:</p>
+                  <p className="text-sm font-medium text-gray-700 mb-2">Session time:</p>
                   <div className="flex flex-wrap gap-2">
                     {session.timeslots.map((slot, index) => (
                       <span key={index} className="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full font-medium">

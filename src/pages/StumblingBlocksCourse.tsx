@@ -15,11 +15,11 @@ import {
 
 const modules = [
   {
-    icon: <LightBulbIcon className="w-8 h-8 text-blue-500 mb-2" />, 
+    icon: <LightBulbIcon className="w-8 h-8 text-blue-500 mb-2" />,
     title: 'Module 1: Stumbling Blocks Inside Established Companies',
     teaching: [
-      'Ingeborg\'s journey through 26 years of corporate innovation and what she learned from high failure rates',
-      'Outside-in observations on how innovation programs inside large enterprises stall',
+      'Ingeborg\'s journey through 26 years of innovation and what she learned from high failure rates',
+      'Outside-in observations on how innovation programs inside enterprises stall',
       'Stumbling block 1: We are not asking the right questions — weak problem statements cause fuzzy strategies',
       'Stumbling block 2: We know too much — how expertise, assumptions, and “that never worked” stories block progress',
       "Stumbling block 3: We can't let go — why collaboration beats going it alone",
@@ -65,7 +65,7 @@ const modules = [
     icon: <ArrowPathIcon className="w-8 h-8 text-blue-500 mb-2" />, 
     title: 'Module 4: Mindshifts & Next Moves',
     teaching: [
-      'Five mindshifts that enable corporate innovation to succeed',
+      'Five mindshifts that enable innovation to succeed',
       'From either-or to both/and thinking about future scenarios',
       'From fewer, bigger, better to more, faster, cheaper experiments',
       'From stage-gate validation to test-and-learn, rapid iteration, and early kill decisions',
@@ -83,26 +83,26 @@ const modules = [
 const sessions = [
   {
     id: 1,
-    title: 'Autumn Sessions',
-    month: '30 Oct – 20 Nov 2025',
+    title: 'Spring Session 1',
+    month: '16 Apr – 7 May 2026',
     dates: [
-      { date: '30 Oct', day: 'Thu' },
-      { date: '6 Nov', day: 'Thu' },
-      { date: '13 Nov', day: 'Thu' },
-      { date: '20 Nov', day: 'Thu' },
+      { date: '16 Apr', day: 'Thu' },
+      { date: '22 Apr', day: 'Wed' },
+      { date: '30 Apr', day: 'Thu' },
+      { date: '7 May', day: 'Thu' },
     ],
     timeslots: ['17:00–18:00 CET'],
     isPopular: true,
   },
   {
     id: 2,
-    title: 'Late Autumn Sessions',
-    month: '27 Nov – 18 Dec 2025',
+    title: 'Spring Session 2',
+    month: '11 Jun – 2 Jul 2026',
     dates: [
-      { date: '27 Nov', day: 'Thu' },
-      { date: '4 Dec', day: 'Thu' },
-      { date: '11 Dec', day: 'Thu' },
-      { date: '18 Dec', day: 'Thu' },
+      { date: '11 Jun', day: 'Thu' },
+      { date: '18 Jun', day: 'Thu' },
+      { date: '25 Jun', day: 'Thu' },
+      { date: '2 Jul', day: 'Thu' },
     ],
     timeslots: ['17:00–18:00 CET'],
     isPopular: false,
@@ -118,7 +118,7 @@ const outcomes = [
 ];
 
 const heroInfo = [
-  { label: 'Start Date', value: '30 October 2025' },
+  { label: 'Start Date', value: '16 April 2026' },
   { label: 'Format', value: 'Four 60-minute live sessions' },
   { label: 'Timeslot', value: '17:00–18:00 CET' },
 ];
@@ -150,11 +150,11 @@ const StumblingBlocksCourse = () => (
 
       <div className="container max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8 relative z-10">
         <div className="flex-1 flex flex-col items-start justify-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-3 text-blue-900 leading-tight">Stumbling Blocks in Corporate Innovation</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-3 text-blue-900 leading-tight">Stumbling Blocks in Innovation</h1>
           <h2 className="text-xl md:text-2xl font-semibold mb-4 text-blue-700">Turn recurring roadblocks into repeatable breakthroughs</h2>
 
           <div className="mb-6 max-w-xl space-y-3">
-            <p className="text-base md:text-lg text-blue-800 leading-relaxed">Discover the seven stumbling blocks that slow innovation inside large organisations and learn the mindshifts that unblock progress.</p>
+            <p className="text-base md:text-lg text-blue-800 leading-relaxed">Discover the seven stumbling blocks that slow innovation inside organizations and learn the mindshifts that unblock progress.</p>
             <p className="text-base md:text-lg text-blue-800 leading-relaxed">Each module mixes real-world stories from Ingeborg Gasser-Kriss with actionable tools you can apply immediately with your teams.</p>
             <p className="text-base md:text-lg text-blue-800 leading-relaxed font-medium">Know how to future-proof your innovation practice and keep your portfolio moving.</p>
           </div>
@@ -167,9 +167,9 @@ const StumblingBlocksCourse = () => (
           </div>
           <DiscountBanner
             title="Early Bird: Save 25% on the full program"
-            description="Enroll before 30 November to lock in 25% off our upcoming sessions."
-            code="EB2025"
-            validity="Valid through 30 Nov 2025"
+            description="Enroll before 12 January to lock in 25% off our upcoming sessions."
+            code="EB2026"
+            validity="Valid until 12 Jan 2026"
             className="mt-2"
           />
         </div>
@@ -186,7 +186,7 @@ const StumblingBlocksCourse = () => (
       <div className="container max-w-5xl mx-auto px-6 relative z-10 mt-8">
         <wscourselist
           className="ws-element"
-          fcourses="stumbling_blocks_in_corporate_innovation"
+          fcourses="stumbling_blocks_in_innovation"
           data-ftagsnot="intern"
           data-columns="course,place,price,from,to,info,infolink,remaining,booklink"
           data-fixed-columns="course,place,booklink"
@@ -200,7 +200,7 @@ const StumblingBlocksCourse = () => (
         <div className="bg-blue-50 rounded-xl p-6 border border-blue-100 flex flex-col items-center">
           <UserGroupIcon className="w-8 h-8 text-blue-400 mb-2" />
           <h4 className="text-lg font-semibold text-blue-800 mb-2">Who Is This For?</h4>
-          <p className="text-base text-gray-700 leading-relaxed"><span className="font-bold">Corporate innovation, strategy, and transformation leaders</span> who need to unblock momentum and future-proof their portfolios.</p>
+          <p className="text-base text-gray-700 leading-relaxed"><span className="font-bold">Innovation, strategy, and transformation leaders</span> who need to unblock momentum and future-proof their portfolios.</p>
         </div>
         <div className="bg-blue-50 rounded-xl p-6 border border-blue-100 flex flex-col items-center">
           <ClockIcon className="w-8 h-8 text-blue-400 mb-2" />
@@ -310,7 +310,7 @@ const StumblingBlocksCourse = () => (
         </div>
         <div>
           <h3 className="text-xl font-bold text-blue-900 mb-3">Led by Ingeborg Gasser-Kriss</h3>
-          <p className="text-gray-700 mb-2">Board and advisory board member across established companies and startups in Food, FoodTech, and Foodservice.</p>
+          <p className="text-gray-700 mb-2">Board and advisory board member across companies and startups in Food, FoodTech, and Foodservice.</p>
           <p className="text-gray-700 mb-2">Senior innovation advisor and owner of Agent21, supporting executive teams on strategic innovation challenges.</p>
           <p className="text-gray-700 mb-2">Former Global VP Innovation at Mondelez International; architect of the SnackFutures incubator.</p>
           <p className="text-gray-700 mb-2">Director of Founder Institute Switzerland, keynote speaker on the future of food, and mentor at leading accelerators.</p>

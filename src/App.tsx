@@ -10,6 +10,8 @@ import About from "./pages/About";
 import Events from "./pages/Events";
 import Mastermind from "./pages/Mastermind";
 import MastermindDE from "./pages/MastermindDE";
+import InnovatorAssessment from "./pages/InnovatorAssessment";
+import InnovatorAssessmentDE from "./pages/InnovatorAssessmentDE";
 import AICourse from "./pages/AICourse";
 import AICourseDE from "./pages/AICourseDE";
 import EthicsCourse from "./pages/EthicsCourse";
@@ -41,13 +43,26 @@ const GATracker = () => {
   return null;
 };
 
+// Tracks Meta Pixel page views on SPA route changes
+const MetaPixelTracker = () => {
+  const location = useLocation();
+  useEffect(() => {
+    const fbq = (window as any).fbq;
+    if (typeof fbq === 'function') {
+      fbq('track', 'PageView');
+    }
+  }, [location]);
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter basename="/serendipity-academy-hub">
+      <BrowserRouter>
         <GATracker />
+        <MetaPixelTracker />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
@@ -56,6 +71,8 @@ const App = () => (
           <Route path="/events" element={<Events />} />
           <Route path="/mastermind" element={<Mastermind />} />
           <Route path="/mastermind/de" element={<MastermindDE />} />
+          <Route path="/assessment" element={<InnovatorAssessment />} />
+          <Route path="/assessment/de" element={<InnovatorAssessmentDE />} />
           <Route path="/ai-course" element={<AICourse />} />
           <Route path="/ai-course/de" element={<AICourseDE />} />
           <Route path="/ethics-course" element={<EthicsCourse />} />

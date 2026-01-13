@@ -138,11 +138,11 @@ const Navbar = () => {
   const courseItems = isGermanContext ? [
     { title: "Von KI inspirieren lassen", href: "/ai-course/de" },
     { title: "Ethik als Strategie", href: "/ethics-course/de" },
-    { title: "Stolpersteine der Corporate Innovation", href: "/stumbling-blocks/de" }
+    { title: "Stolpersteine der Innovation", href: "/stumbling-blocks/de" }
   ] : [
     { title: "Be Inspired by AI", href: "/ai-course" },
     { title: "Ethics as Strategy", href: "/ethics-course" },
-    { title: "Stumbling Blocks in Corporate Innovation", href: "/stumbling-blocks" }
+    { title: "Stumbling Blocks in Innovation", href: "/stumbling-blocks" }
   ];
 
   return (

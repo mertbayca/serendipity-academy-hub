@@ -18,8 +18,8 @@ const modules = [
     icon: <LightBulbIcon className="w-8 h-8 text-blue-500 mb-2" />, 
     title: 'Modul 1: Stolpersteine in etablierten Unternehmen',
     teaching: [
-      'Ingeborgs Weg durch 26 Jahre Corporate Innovation und was sie aus hohen Misserfolgsquoten gelernt hat',
-      'Außenperspektive: Warum Innovationsprogramme in Großunternehmen ins Stocken geraten',
+      'Ingeborgs Weg durch 26 Jahre Innovation und was sie aus hohen Misserfolgsquoten gelernt hat',
+      'Außenperspektive: Warum Innovationsprogramme in Unternehmen ins Stocken geraten',
       'Stolperstein 1: Wir stellen nicht die richtigen Fragen – unklare Problemstellungen führen zu unscharfen Strategien',
       'Stolperstein 2: Wir wissen zu viel – wie Erfahrung, Annahmen und “Das hat noch nie funktioniert” Fortschritt blockieren',
       'Stolperstein 3: Wir können nicht loslassen – warum Zusammenarbeit stärker ist als Insellösungen',
@@ -37,7 +37,7 @@ const modules = [
       'Stolperstein 4: Die Raketenstart-Mentalität – warum Weniger, Größer, Besser Innovation verlangsamt',
       'Zusammenhang zwischen hohen Fehlkosten, geringer Risikobereitschaft und verlorenen Speed-to-Market-Rennen',
       'Startup-Instrumente: Hypothesenbasierte Experimente, Rapid Iteration, Kill Gates und Metered Funding',
-      'Stolperstein 5: Das Immunsystem des Kerngeschäfts – wie KPIs und Prozesse Neues abwehren',
+      'Stolperstein 5: Das Corporate Immunsystem des Kerngeschäfts – wie KPIs und Prozesse Neues abwehren',
       'Praxisbeispiele aus Einkauf, Logistik, Vertrieb und Marketing, die die Immunreaktion zeigen',
     ],
     practical: [
@@ -65,7 +65,7 @@ const modules = [
     icon: <ArrowPathIcon className="w-8 h-8 text-blue-500 mb-2" />, 
     title: 'Modul 4: Mindshifts & nächste Schritte',
     teaching: [
-      'Fünf Mindshifts, die Corporate Innovation zum Erfolg führen',
+      'Fünf Mindshifts, die Innovation zum Erfolg führen',
       'Von Entweder-oder zu Sowohl-als-auch bei Zukunftsszenarien',
       'Von Weniger-Größer-Besser zu Mehr-Schneller-Günstiger',
       'Von Stage-Gate-Validierung zu Test & Learn, Rapid Iteration und Early Kill',
@@ -83,26 +83,26 @@ const modules = [
 const sessions = [
   {
     id: 1,
-    title: 'Herbst-Sessions',
-    month: '30. Okt – 20. Nov 2025',
+    title: 'Frühlings-Session 1',
+    month: '16. Apr – 7. Mai 2026',
     dates: [
-      { date: '30. Okt', day: 'Do' },
-      { date: '6. Nov', day: 'Do' },
-      { date: '13. Nov', day: 'Do' },
-      { date: '20. Nov', day: 'Do' },
+      { date: '16. Apr', day: 'Do' },
+      { date: '22. Apr', day: 'Mi' },
+      { date: '30. Apr', day: 'Do' },
+      { date: '7. Mai', day: 'Do' },
     ],
     timeslots: ['17:00–18:00 MEZ'],
     isPopular: true,
   },
   {
     id: 2,
-    title: 'Spät-Herbst-Sessions',
-    month: '27. Nov – 18. Dez 2025',
+    title: 'Frühlings-Session 2',
+    month: '11. Jun – 2. Jul 2026',
     dates: [
-      { date: '27. Nov', day: 'Do' },
-      { date: '4. Dez', day: 'Do' },
-      { date: '11. Dez', day: 'Do' },
-      { date: '18. Dez', day: 'Do' },
+      { date: '11. Jun', day: 'Do' },
+      { date: '18. Jun', day: 'Do' },
+      { date: '25. Jun', day: 'Do' },
+      { date: '2. Jul', day: 'Do' },
     ],
     timeslots: ['17:00–18:00 MEZ'],
     isPopular: false,
@@ -118,7 +118,7 @@ const outcomes = [
 ];
 
 const heroInfo = [
-  { label: 'Startdatum', value: '30. Oktober 2025' },
+  { label: 'Startdatum', value: '16. April 2026' },
   { label: 'Format', value: 'Vier Live-Sessions à 60 Minuten' },
   { label: 'Zeitfenster', value: '17:00–18:00 MEZ' },
 ];
@@ -150,11 +150,11 @@ const StumblingBlocksCourseDE = () => (
 
       <div className="container max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8 relative z-10">
         <div className="flex-1 flex flex-col items-start justify-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-3 text-blue-900 leading-tight">Stolpersteine in der Corporate Innovation</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-3 text-blue-900 leading-tight">Stolpersteine in der Innovation</h1>
           <h2 className="text-xl md:text-2xl font-semibold mb-4 text-blue-700">Wiederkehrende Blockaden in wiederholbare Durchbrüche verwandeln</h2>
 
           <div className="mb-6 max-w-xl space-y-3">
-            <p className="text-base md:text-lg text-blue-800 leading-relaxed">Entdecken Sie die sieben Stolpersteine, die Innovation in Großunternehmen bremsen – und lernen Sie die Mindshifts kennen, die den Weg freimachen.</p>
+            <p className="text-base md:text-lg text-blue-800 leading-relaxed">Entdecken Sie die sieben Stolpersteine, die Innovation in Unternehmen bremsen – und lernen Sie die Mindshifts kennen, die den Weg freimachen.</p>
             <p className="text-base md:text-lg text-blue-800 leading-relaxed">Jedes Modul verbindet echte Geschichten von Ingeborg Gasser-Kriss mit Werkzeugen, die Sie direkt im Team anwenden können.</p>
             <p className="text-base md:text-lg text-blue-800 leading-relaxed font-medium">Werden Sie zukunftsfit und halten Sie Ihr Innovationsportfolio in Bewegung.</p>
           </div>
@@ -167,9 +167,9 @@ const StumblingBlocksCourseDE = () => (
           </div>
           <DiscountBanner
             title="Frühbucher: Spare 25 % auf das Gesamtprogramm"
-            description="Melden Sie sich bis zum 30. November an und sichern Sie sich 25 % Rabatt auf unsere kommenden Sessions."
-            code="EB2025"
-            validity="Gültig bis 30. Nov 2025"
+            description="Melden Sie sich bis zum 12. Januar an und sichern Sie sich 25 % Rabatt auf unsere kommenden Sessions."
+            code="EB2026"
+            validity="Gültig bis 12. Jan 2026"
             className="mt-2"
           />
         </div>
@@ -186,7 +186,7 @@ const StumblingBlocksCourseDE = () => (
       <div className="container max-w-5xl mx-auto px-6 relative z-10 mt-8">
         <wscourselist
           className="ws-element"
-          fcourses="stumbling_blocks_in_corporate_innovation"
+          fcourses="stumbling_blocks_in_innovation"
           data-ftagsnot="intern"
           data-columns="course,place,price,from,to,info,infolink,remaining,booklink"
           data-fixed-columns="course,place,booklink"
@@ -310,7 +310,7 @@ const StumblingBlocksCourseDE = () => (
         </div>
         <div>
           <h3 className="text-xl font-bold text-blue-900 mb-3">Geleitet von Ingeborg Gasser-Kriss</h3>
-          <p className="text-gray-700 mb-2">Beirats- und Verwaltungsrätin in etablierten Unternehmen sowie Startups in den Bereichen Food, FoodTech und Foodservice.</p>
+          <p className="text-gray-700 mb-2">Beirats- und Verwaltungsrätin in Unternehmen sowie Startups in den Bereichen Food, FoodTech und Foodservice.</p>
           <p className="text-gray-700 mb-2">Senior Innovation Advisor und Owner von Agent21, begleitet Führungsteams bei strategischen Innovationsherausforderungen.</p>
           <p className="text-gray-700 mb-2">Ehemalige Global VP Innovation bei Mondelez International; Initiatorin des SnackFutures-Inkubators.</p>
           <p className="text-gray-700 mb-2">Direktorin des Founder Institute Schweiz, Keynote Speakerin zur Zukunft der Ernährung und Mentorin führender Acceleratoren.</p>

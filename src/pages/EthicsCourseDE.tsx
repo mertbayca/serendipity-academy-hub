@@ -158,9 +158,9 @@ const EthicsCourseDE = () => (
           </div>
           <DiscountBanner
             title="Frühbucher: Spare 25 % auf das Gesamtprogramm"
-            description="Melden Sie sich bis zum 30. November an und sichern Sie sich 25 % Rabatt auf unsere kommenden Sessions."
-            code="EB2025"
-            validity="Gültig bis 30. Nov 2025"
+            description="Melden Sie sich bis zum 12. Januar an und sichern Sie sich 25 % Rabatt auf unsere kommenden Sessions."
+            code="EB2026"
+            validity="Gültig bis 12. Jan 2026"
             className="mt-2"
           />
         </div>

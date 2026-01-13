@@ -64,13 +64,13 @@ const modules = [
 const sessions = [
   {
     id: 1,
-    month: 'November 2025',
+    month: 'Januar 2026',
     dates: [
-      { date: '13. November', day: 'Do' },
-      { date: '20. November', day: 'Do' },
-      { date: '27. November', day: 'Do' }
+      { date: '15. Januar', day: 'Do' },
+      { date: '22. Januar', day: 'Do' },
+      { date: '29. Januar', day: 'Do' }
     ],
-    timeslots: ['12:00–13:00 MEZ', '17:00–18:00 MEZ'],
+    timeslots: ['17:00–18:00 MEZ'],
     isPopular: true
   }
 ];
@@ -90,8 +90,8 @@ const testimonial = {
 };
 
 const heroInfo = [
-  { label: "Startdatum", value: "13. November 2025" },
-  { label: "Zeitfenster", value: "12:00–13:00 oder 17:00–18:00 MEZ" }
+  { label: "Startdatum", value: "15. Januar 2026" },
+  { label: "Zeit", value: "17:00–18:00 MEZ" }
 ];
 
 const moduleLinks = [
@@ -114,7 +114,7 @@ const AICourseDE = () => (
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6 text-blue-900 leading-tight">Lassen Sie sich inspirieren <span className="block">von KI</span></h1>
           <p className="text-lg md:text-xl text-blue-800 mb-3 max-w-xl leading-relaxed">Entwickeln Sie Ihre Ideen weiter, indem Sie KI einsetzen.</p>
           <p className="text-lg md:text-xl text-blue-800 mb-3 max-w-xl leading-relaxed">Die meisten von uns kennen KI-Tools und haben sie ausprobiert. Dieser Kurs richtet sich an Fachleute, die Inspiration suchen: Was lässt sich mit KI noch tun? Wie kann sie Innovationen vorantreiben? Wie spart sie Zeit bei alltäglichen Aufgaben?</p>
-          <p className="text-lg md:text-xl text-blue-700 mb-8 max-w-xl leading-relaxed font-semibold">Lassen Sie sich inspirieren und nehmen Sie an unserem November-Kurs teil!</p>
+          <p className="text-lg md:text-xl text-blue-700 mb-8 max-w-xl leading-relaxed font-semibold">Lassen Sie sich inspirieren und nehmen Sie an unserem Januar-Kurs teil!</p>
           <div className="flex flex-wrap gap-4 mb-6">
             {heroInfo.map((item, i) => (
               <span key={i} className="inline-block bg-white/90 border border-blue-200 text-blue-900 text-sm md:text-base rounded-full px-5 py-2 font-semibold shadow-sm">
@@ -124,9 +124,9 @@ const AICourseDE = () => (
           </div>
           <DiscountBanner
             title="Frühbucher: Spare 25 % auf das Gesamtprogramm"
-            description="Melden Sie sich bis zum 30. November an und sichern Sie sich 25 % Rabatt auf unsere kommenden Sessions."
-            code="EB2025"
-            validity="Gültig bis 30. Nov 2025"
+            description="Melden Sie sich bis zum 12. Januar an und sichern Sie sich 25 % Rabatt auf unsere kommenden Sessions."
+            code="EB2026"
+            validity="Gültig bis 12. Jan 2026"
             className="mt-2"
           />
         </div>
@@ -157,7 +157,7 @@ const AICourseDE = () => (
         <div className="bg-blue-50 rounded-xl p-6 border border-blue-100 flex flex-col items-center">
           <ClockIcon className="w-8 h-8 text-blue-400 mb-2" />
           <h4 className="text-lg font-semibold text-blue-800 mb-2">Format</h4>
-          <p className="text-base text-gray-700 leading-relaxed"><span className="font-bold">Drei 1-Stunden-Module</span>, jeweils mit 30 Minuten Unterricht und 30 Minuten praktischen Übungen. <span className="font-bold">Zwei Zeitfenster</span> pro Sitzung.</p>
+          <p className="text-base text-gray-700 leading-relaxed"><span className="font-bold">Drei 1-Stunden-Module</span>, jeweils mit 30 Minuten Unterricht und 30 Minuten praktischen Übungen.</p>
         </div>
         <div className="bg-blue-50 rounded-xl p-6 border border-blue-100 flex flex-col items-center">
           <CheckCircleIcon className="w-8 h-8 text-green-500 mb-2" />
@@ -310,7 +310,7 @@ const AICourseDE = () => (
 
                 {/* Time Options */}
                 <div className="mb-4">
-                  <p className="text-sm font-medium text-gray-700 mb-2">Wählen Sie Ihr Zeitfenster nach der Anmeldung:</p>
+                  <p className="text-sm font-medium text-gray-700 mb-2">Sitzungszeit:</p>
                   <div className="flex flex-wrap gap-2">
                     {session.timeslots.map((slot, index) => (
                       <span key={index} className="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full font-medium">
