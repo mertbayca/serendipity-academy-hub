@@ -49,28 +49,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* Non-Executive Board Director Section */}
-      <section className="py-12 bg-white">
-        <div className="container max-w-4xl">
-          <h2 className="text-2xl font-bold mb-8">Non-Executive Board Director</h2>
-          <div className="flex flex-col md:flex-row gap-8 items-start">
-            <div className="md:w-1/3 flex justify-center">
-              <img 
-                src="./assets/christian.png" 
-                alt="Christian Bennewitz" 
-                className="rounded-lg shadow-lg w-40 h-40 object-cover border-4 border-blue-100"
-              />
-            </div>
-            <div className="md:w-2/3">
-              <h3 className="text-2xl font-semibold mb-4">Christian Bennewitz</h3>
-              <p className="text-lg text-gray-700 leading-relaxed">
-                Christian Bennewitz brings a rare mix of strategic vision and real-world impact to the Innovators Serendipity Academy board. As a former sales leader at companies such as Salesforce and Epsilon, he helps businesses to use technology to build strong customer relationships. With 20+ years in digital transformation, Christian is passionate about purposeful leadership, authentic growth, and trustful collaboration.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Our People Section */}
       <section className="py-16">
         <div className="container max-w-4xl">
@@ -78,6 +56,11 @@ const About = () => {
           <div className="grid md:grid-cols-2 gap-10">
             {/* Expert cards */}
             {[
+              {
+                name: 'Christian Bennewitz',
+                img: './assets/christian.png',
+                bio: `Christian Bennewitz brings a rare mix of strategic vision and real-world impact to the Innovators Serendipity Academy. As a former sales leader at companies such as Salesforce and Epsilon, he helps businesses to use technology to build strong customer relationships. With 20+ years in digital transformation, Christian is passionate about purposeful leadership, authentic growth, and trustful collaboration.`
+              },
               {
                 name: 'Raquel M. Katigbak',
                 img: './assets/raquel.png',

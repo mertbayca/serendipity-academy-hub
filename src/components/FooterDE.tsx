@@ -1,3 +1,4 @@
+import { openConsentSettings } from '@/components/ConsentBanner';
 import React from 'react';
 
 const FooterDE = () => {
@@ -58,7 +59,7 @@ const FooterDE = () => {
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Datenschutz</a>
             <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Nutzungsbedingungen</a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Cookie‑Richtlinie</a>
+            <button type="button" onClick={openConsentSettings} className="text-gray-400 hover:text-white transition-colors text-sm">Cookie‑Einstellungen</button>
           </div>
         </div>
       </div>

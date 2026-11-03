@@ -85,7 +85,7 @@ const Mastermind = () => {
               <div className="flex items-center justify-center gap-3">
                 <Calendar className="w-5 h-5 text-purple-300" />
                 <div>
-                  <div className="text-white font-semibold text-sm">March 2026</div>
+                  <div className="text-white font-semibold text-sm">TBA</div>
                   <div className="text-xs text-gray-400">Start Date</div>
                 </div>
               </div>
@@ -430,6 +430,67 @@ const Mastermind = () => {
         </div>
       </section>
 
+      {/* SPEED FRAMEWORK SECTION */}
+      <section className="py-24 bg-gray-50">
+        <div className="container max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              The SPEED Framework
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Everything we do in our Mastermind Groups is built around five interconnected principles that drive real growth.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {/* S - Safe Space */}
+            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">S</div>
+              <h3 className="text-xl font-bold mb-4">Safe Space</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                The environment where honest thinking happens.
+              </p>
+            </div>
+
+            {/* P - Peers */}
+            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">P</div>
+              <h3 className="text-xl font-bold mb-4">Peers</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                Like-minded leaders who challenge your assumptions.
+              </p>
+            </div>
+
+            {/* E - Experiences */}
+            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">E</div>
+              <h3 className="text-xl font-bold mb-4">Experiences</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                Challenging situations paired with structured reflection.
+              </p>
+            </div>
+
+            {/* E - Exploring */}
+            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">E</div>
+              <h3 className="text-xl font-bold mb-4">Exploring</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                The deliberate work of becoming a better leader.
+              </p>
+            </div>
+
+            {/* D - Dedicated */}
+            <div className="col-span-2 md:col-span-1 bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">D</div>
+              <h3 className="text-xl font-bold mb-4">Dedicated</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                Partners committed to the journey over time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* JOURNEY TIMELINE - Linear Horizontal */}
       <section className="py-24 bg-gray-50 relative">
         {/* Background Image */}
@@ -751,7 +812,7 @@ const Mastermind = () => {
               },
               {
                 q: "When does the next cohort start?",
-                a: "We launch new cohorts twice annually in March and September. Applications for March 2026 are open now, with spots limited to 20 participants across 3 groups."
+                a: "We launch two cohorts annually. The start date for the next cohort is TBA, with spots limited to 20 participants across 3 groups."
               }
             ].map((faq, index) => (
               <div key={index} className="bg-white rounded-2xl border-2 border-gray-100 overflow-hidden">
@@ -798,26 +859,26 @@ const Mastermind = () => {
             Ready to Stop Leading Alone?
           </h2>
           <p className="text-2xl md:text-3xl mb-12 text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Applications close February 28, 2026. Your transformation starts with a conversation.
+            Applications close May 31, 2026. Your transformation starts with a conversation.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
             <Button
               size="lg"
               className="bg-white text-blue-600 hover:bg-gray-100 px-12 py-8 text-2xl font-bold shadow-2xl transition-all duration-300 group"
-              onClick={() => setIsFormOpen(true)}
+              onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSfOBFVAeOR1LOH8W7gii5E0V8fv_myycPkSLizkTrEN5N_wPA/viewform?usp=dialog', '_blank')}
             >
-              Register Your Interest
+              Apply for the Next Cohort
               <ArrowRight className="ml-3 w-7 h-7" />
             </Button>
             <Button
               size="lg"
               variant="outline"
               className="bg-white/10 text-white border-2 border-white/30 hover:bg-white/20 px-12 py-8 text-2xl font-semibold backdrop-blur-sm"
-              onClick={() => window.location.href = 'mailto:office@innovators-serendipity.com?subject=Exploratory Call Request'}
+              onClick={() => setIsFormOpen(true)}
             >
               <MessageCircle className="mr-3 w-7 h-7" />
-              Schedule Call
+              Request more information
             </Button>
           </div>
 

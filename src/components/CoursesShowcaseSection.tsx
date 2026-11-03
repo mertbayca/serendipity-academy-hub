@@ -37,7 +37,10 @@ const CoursesShowcaseSection = () => {
             <Link to="/ethics-course">Ethics as Strategy</Link>
           </Button>
           <Button asChild size="lg" variant="secondary" className="w-full md:w-auto px-6">
-            <Link to="/stumbling-blocks-course">Stumbling Blocks in Corporate Innovation</Link>
+            <Link to="/creating-innovation-momentum">Creating Innovation Momentum</Link>
+          </Button>
+          <Button asChild size="lg" className="w-full bg-emerald-700 px-6 text-white hover:bg-emerald-800 md:w-auto">
+            <Link to="/resilience-for-the-future">Resilience for the Future</Link>
           </Button>
         </div>
       </div>

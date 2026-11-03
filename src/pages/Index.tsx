@@ -14,6 +14,7 @@ import WhoForSection from '../components/WhoForSection';
 import MembershipProcessSection from '../components/MembershipProcessSection';
 import CoachingSection from '../components/CoachingSection';
 import InspiringSection from '../components/InspiringSection';
+import CommunityFeedSection from '../components/CommunityFeedSection';
 import Footer from '../components/Footer';
 
 
@@ -80,6 +81,7 @@ const Index = () => {
       <MembershipProcessSection />
       <CoachingSection />
       <InspiringSection />
+      <CommunityFeedSection />
       <Footer />
     </div>
   );

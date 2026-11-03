@@ -1,0 +1,231 @@
+
+
+HUMAN RESILIENCE ASSESSMENT™
+
+Fully Gradeable Digital Questionnaire — August 2026
+
+Innovators Serendipity Academy
+
+Implementation version. Every response included in the digital assessment uses fixed answer options. The former open-ended coaching and discussion prompts are not used to calculate the resilience score. Five formerly open-ended follow-up prompts have been rewritten as fixed-response change indicators in Section 5.
+
+1. Participant introduction
+
+This assessment provides a snapshot of the resilience capabilities currently available to you. It is a development and reflection tool, not a clinical instrument, and it does not diagnose stress, burnout, mental-health conditions or personality.
+
+Answer according to your experience during the last 4–6 weeks. Choose the response that most closely reflects your actual experience rather than the person you would ideally like to be.
+
+2. Core response scale
+
+Value	Answer
+
+1	Rarely true for me
+
+2	Occasionally true for me
+
+3	Sometimes true for me
+
+4	Often true for me
+
+5	Consistently true for me
+
+All 40 core questions use this same five-point scale.
+
+3. The 40-question diagnostic
+
+Dimension 1 — Positive Attitude
+
+PA1. When circumstances become difficult, I can still identify possibilities worth pursuing.
+
+PA2. Setbacks rarely stop me from believing that progress is possible.
+
+PA3. When plans fail, I can acknowledge disappointment without losing sight of what might happen next.
+
+PA4. In uncertain situations, I intentionally direct some of my attention toward opportunities rather than only toward risks.
+
+Dimension 2 — Reframing
+
+RF1. When I feel stuck, I can step back and view the situation from another perspective.
+
+RF2. I regularly question the assumptions behind my first interpretation of a problem.
+
+RF3. After a setback, I can separate what actually happened from the story I am telling myself about it.
+
+RF4. I can turn frustrating situations into useful questions, experiments or learning opportunities.
+
+Dimension 3 — Brain Agility
+
+BA1. I actively seek information that could challenge what I currently believe.
+
+BA2. I am comfortable saying, “I don’t know yet.”
+
+BA3. I regularly create space to reflect on what recent experiences have taught me.
+
+BA4. When new evidence contradicts my assumptions, I can change my mind without experiencing it as failure.
+
+Dimension 4 — Moral Compass
+
+MC1. I have a clear understanding of the values that guide my decisions.
+
+MC2. Under pressure, I can distinguish between what is merely urgent and what is genuinely important.
+
+MC3. I am willing to protect important principles even when compromising them would be easier.
+
+MC4. When there is no obvious right answer, my sense of purpose helps me decide what to do.
+
+Dimension 5 — Role Models
+
+RM1. I can name people whose way of handling adversity genuinely inspires me.
+
+RM2. I actively observe how people I respect navigate uncertainty, setbacks or difficult decisions.
+
+RM3. When facing a challenge, I am willing to learn from someone who has navigated something similar.
+
+RM4. I intentionally seek perspectives from people whose experience or thinking differs from mine.
+
+Dimension 6 — Strengths
+
+ST1. I can clearly name the strengths I bring to difficult or uncertain situations.
+
+ST2. Under pressure, I deliberately use my strengths rather than focusing only on weaknesses.
+
+ST3. I understand when one of my strengths is being overused and becoming counterproductive.
+
+ST4. I create opportunities to contribute in ways that allow me to do more of what I do exceptionally well.
+
+Dimension 7 — Courage
+
+CO1. I can take meaningful action even when I am uncertain about the outcome.
+
+CO2. I am willing to voice an unfinished idea when I believe it could create value.
+
+CO3. I address difficult conversations rather than repeatedly postponing them.
+
+CO4. Fear of failure rarely prevents me from running a thoughtful experiment.
+
+Dimension 8 — Active Coping
+
+AC1. I recognize my early warning signs when pressure is becoming excessive.
+
+AC2. I have specific practices that reliably help me recover after demanding periods.
+
+AC3. When overwhelmed, I can identify a constructive next step rather than remaining stuck.
+
+AC4. I can set boundaries or ask for support before pressure becomes unsustainable.
+
+Dimension 9 — Supportive Relationships
+
+SR1. I have people with whom I can speak honestly when things are difficult.
+
+SR2. I have people who challenge my assumptions rather than simply agreeing with me.
+
+SR3. I actively invest in relationships before I need something from them.
+
+SR4. My network exposes me to perspectives, disciplines or worlds beyond my usual environment.
+
+Dimension 10 — Physical Wellbeing
+
+PW1. I usually protect enough recovery time to maintain my energy during demanding periods.
+
+PW2. I pay attention to how sleep, movement and physical wellbeing affect the quality of my thinking.
+
+PW3. I notice when fatigue is affecting my decisions, emotions or creativity.
+
+PW4. I allow myself to recover without automatically interpreting recovery as lost productivity.
+
+4. Core scoring
+
+Each core dimension contains four questions. Add the four response values to produce a raw score from 4 to 20.
+
+Dimension score: ((raw score − 4) ÷ 16) × 100
+
+Calculate the overall Human Resilience Capacity as the average of the ten dimension scores. The follow-up indicators below are reported separately and do not change the core resilience score.
+
+5. Fixed-response follow-up indicators
+
+These items replace the principal open-ended measurement questions in the original document. They can be used after a module, at post-assessment or at follow-up. Each answer has an explicit numeric value and can therefore be processed by the existing choice-based assessment interface.
+
+F1. Behavioural change
+Which statement best describes what has changed since your previous assessment?
+
+- 1 — I have not noticed a change yet.
+
+- 2 — I understand the capability better, but my behaviour has not changed yet.
+
+- 3 — I have tried one new behaviour, but not consistently.
+
+- 4 — I use a new behaviour regularly in relevant situations.
+
+- 5 — I use the new behaviour consistently and can identify a positive effect.
+
+F2. Increased awareness
+How much clearer are you now about the situations that strengthen or reduce your resilience?
+
+- 1 — Not clearer yet.
+
+- 2 — Slightly clearer.
+
+- 3 — Moderately clearer.
+
+- 4 — Considerably clearer.
+
+- 5 — Much clearer; I can recognize specific triggers and resources.
+
+F3. Application confidence
+How confident are you that you can apply the capability from this module to a real situation?
+
+- 1 — Not yet confident.
+
+- 2 — Slightly confident.
+
+- 3 — Moderately confident.
+
+- 4 — Very confident.
+
+- 5 — Completely confident and ready to apply it.
+
+F4. Seven-day action
+Which statement best describes your next action?
+
+- 1 — I have not identified an action.
+
+- 2 — I have a general intention, but no specific action.
+
+- 3 — I have identified a specific action.
+
+- 4 — I have identified a specific action and when I will take it.
+
+- 5 — I have identified the action, timing, trigger and support needed.
+
+F5. Environmental support
+During the last 4–6 weeks, how has your current environment affected your ability to use your resilience capabilities?
+
+- 1 — It has made them much harder to access.
+
+- 2 — It has made them somewhat harder to access.
+
+- 3 — It has neither reduced nor strengthened them overall.
+
+- 4 — It has generally supported them.
+
+- 5 — It has strongly supported them.
+
+6. Follow-up indicator scoring
+
+Average F1–F5, then convert the result to 0–100:
+
+Follow-up indicator: ((average response − 1) ÷ 4) × 100
+
+This indicator describes perceived learning, application and environmental support. It must be displayed separately from the Human Resilience Capacity score.
+
+7. Digital implementation rule
+
+The live digital assessment contains only:
+
+- the 40 core questions using the shared 1–5 scale; and
+
+- F1–F5 when a post-programme or follow-up assessment is required.
+
+Coaching prompts such as “What surprised you?”, “What conversation do you need to have?” and the team discussion questions remain useful for facilitated conversations, but they are not part of automated grading and are not presented as graded digital questions.
+
+Core principle: The assessment describes self-reported capacities that are currently more or less available. It is not a clinical diagnosis and must not be used to transfer responsibility for unhealthy organizational conditions onto individuals.
+

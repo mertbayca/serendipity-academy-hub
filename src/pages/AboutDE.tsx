@@ -48,32 +48,17 @@ const AboutDE = () => {
         </div>
       </section>
 
-      {/* Non-Executive Board Director Section */}
-      <section className="py-12 bg-white">
-        <div className="container max-w-4xl">
-          <h2 className="text-2xl font-bold mb-8">Non-Executive Board Director</h2>
-          <div className="flex flex-col md:flex-row gap-8 items-start">
-            <div className="md:w-1/3 flex justify-center">
-              <img src="./assets/christian.png" alt="Christian Bennewitz" className="rounded-lg shadow-lg w-40 h-40 object-cover border-4 border-blue-100" />
-            </div>
-            <div className="md:w-2/3">
-              <h3 className="text-2xl font-semibold mb-4">Christian Bennewitz</h3>
-              <p className="text-lg text-gray-700 leading-relaxed">
-                Christian Bennewitz verbindet strategische Weitsicht mit konkreter Wirkung. Als Senior Sales Leader bei Salesforce 
-                unterstützt er Unternehmen in Europa dabei, CRM und KI für menschlichere Kundenbeziehungen einzusetzen. 
-                Mit über 20 Jahren Erfahrung in digitaler Transformation setzt er auf wertebasierte Führung und nachhaltiges Wachstum.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Our People Section */}
       <section className="py-16">
         <div className="container max-w-4xl">
           <h2 className="text-3xl font-bold mb-8 text-center">Unsere Menschen</h2>
           <div className="grid md:grid-cols-2 gap-10">
             {[
+              {
+                name: 'Christian Bennewitz',
+                img: './assets/christian.png',
+                bio: `Christian Bennewitz verbindet strategische Weitsicht mit konkreter Wirkung. Als Senior Sales Leader bei Salesforce unterstützt er Unternehmen in Europa dabei, CRM und KI für menschlichere Kundenbeziehungen einzusetzen. Mit über 20 Jahren Erfahrung in digitaler Transformation setzt er auf wertebasierte Führung und nachhaltiges Wachstum.`
+              },
               {
                 name: 'Raquel M. Katigbak',
                 img: './assets/raquel.png',

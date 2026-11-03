@@ -1,0 +1,14 @@
+ErrorDocument 403 "Forbidden"
+
+<IfModule mod_authz_core.c>
+    <Files "config.php">
+        Require all denied
+    </Files>
+</IfModule>
+
+<IfModule mod_access_compat.c>
+    <Files "config.php">
+        Order allow,deny
+        Deny from all
+    </Files>
+</IfModule>

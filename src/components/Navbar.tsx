@@ -8,8 +8,10 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isGrowthPathOpen, setIsGrowthPathOpen] = useState(false);
   const [isCoursesOpen, setIsCoursesOpen] = useState(false);
+  const [isInsightsOpen, setIsInsightsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const coursesDropdownRef = useRef<HTMLDivElement>(null);
+  const insightsDropdownRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout>();
   const location = useLocation();
   const navigate = useNavigate();
@@ -59,6 +61,17 @@ const Navbar = () => {
   const handleCoursesMouseLeave = () => {
     closeTimeoutRef.current = setTimeout(() => {
       setIsCoursesOpen(false);
+    }, 300);
+  };
+
+  const handleInsightsMouseEnter = () => {
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    setIsInsightsOpen(true);
+  };
+
+  const handleInsightsMouseLeave = () => {
+    closeTimeoutRef.current = setTimeout(() => {
+      setIsInsightsOpen(false);
     }, 300);
   };
 
@@ -138,11 +151,13 @@ const Navbar = () => {
   const courseItems = isGermanContext ? [
     { title: "Von KI inspirieren lassen", href: "/ai-course/de" },
     { title: "Ethik als Strategie", href: "/ethics-course/de" },
-    { title: "Stolpersteine der Innovation", href: "/stumbling-blocks/de" }
+    { title: "Innovationsmomentum erzeugen", href: "/creating-innovation-momentum/de" },
+    { title: "Resilience for the Future (EN)", href: "/resilience-for-the-future" }
   ] : [
     { title: "Be Inspired by AI", href: "/ai-course" },
     { title: "Ethics as Strategy", href: "/ethics-course" },
-    { title: "Stumbling Blocks in Innovation", href: "/stumbling-blocks" }
+    { title: "Creating Innovation Momentum", href: "/creating-innovation-momentum" },
+    { title: "Resilience for the Future", href: "/resilience-for-the-future" }
   ];
 
   return (
@@ -287,6 +302,56 @@ const Navbar = () => {
             )}
           </div>
 
+          {/* Insights Dropdown */}
+          <div
+            ref={insightsDropdownRef}
+            className="relative"
+            onMouseEnter={handleInsightsMouseEnter}
+            onMouseLeave={handleInsightsMouseLeave}
+          >
+            <div className="flex items-center space-x-1">
+              <span className={`transition-colors hover:text-blue cursor-pointer ${isScrolled ? 'text-gray-700' : 'text-white'}`}>
+                {isGermanContext ? 'Einblicke' : 'Insights'}
+              </span>
+              <svg
+                className={`w-4 h-4 transition-transform duration-200 ${isInsightsOpen ? 'rotate-180' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                style={{ color: isScrolled ? '#374151' : '#ffffff' }}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+
+            {isInsightsOpen && (
+              <div className="absolute top-full left-0 w-64 bg-white rounded-lg shadow-lg py-2 z-50" style={{ marginTop: '0.5rem' }}>
+                <div className="absolute -top-4 left-0 w-full h-4" />
+                <Link
+                  to="/innovator-assessment"
+                  className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue transition-colors"
+                  onClick={() => setIsInsightsOpen(false)}
+                >
+                  {isGermanContext ? 'Innovator-Selbsteinschätzung' : 'Innovator Assessment'}
+                </Link>
+                <Link
+                  to="/resilience-assessment"
+                  className="block px-4 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                  onClick={() => setIsInsightsOpen(false)}
+                >
+                  {isGermanContext ? 'Resilienz-Assessment' : 'Resilience Assessment'}
+                </Link>
+                <Link
+                  to="/blog"
+                  className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue transition-colors"
+                  onClick={() => setIsInsightsOpen(false)}
+                >
+                  The Dispatch
+                </Link>
+              </div>
+            )}
+          </div>
+
           <a href={isGermanContext ? "/de/about" : "/about"} className={`transition-colors hover:text-blue ${isScrolled ? 'text-gray-700' : 'text-white'}`}>{isGermanContext ? 'Wer wir sind' : 'Who We Are'}</a>
           <div className="flex items-center space-x-4">
             <div className="hidden md:block"><LanguageSwitcher /></div>
@@ -366,6 +431,34 @@ const Navbar = () => {
 
           {/* Mobile Language Switcher removed (duplicate) */}
           
+          {/* Mobile Insights Items */}
+          <div className="pl-4 border-l-2 border-gray-200">
+            <span className={`font-semibold mb-2 block ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}>
+              {isGermanContext ? 'Einblicke' : 'Insights'}
+            </span>
+            <Link
+              to="/innovator-assessment"
+              className={`block py-2 transition-colors hover:text-blue ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {isGermanContext ? 'Innovator-Selbsteinschätzung' : 'Innovator Assessment'}
+            </Link>
+            <Link
+              to="/resilience-assessment"
+              className={`block py-2 transition-colors hover:text-emerald-700 ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {isGermanContext ? 'Resilienz-Assessment' : 'Resilience Assessment'}
+            </Link>
+            <Link
+              to="/blog"
+              className={`block py-2 transition-colors hover:text-blue ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              The Dispatch
+            </Link>
+          </div>
+
           <a href={isGermanContext ? "/de/about" : "/about"} className={`transition-colors hover:text-blue ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}>{isGermanContext ? 'Wer wir sind' : 'Who We Are'}</a>
           <div className="flex items-center space-x-4">
             <LanguageSwitcher />

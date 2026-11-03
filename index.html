@@ -4,64 +4,147 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Innovators Serendipity Academy</title>
-    <meta name="description" content="Join a powerful community of leaders, innovators, and changemakers ready to grow—together." />
+    <title>Innovators Serendipity Academy | AI, Ethics & Innovation Training for Leaders</title>
+    <meta name="description" content="EDUQUA-certified academy offering transformative courses and 12-month mastermind groups. Learn practical AI for non-techies, ethical leadership, and innovation strategy from experts with 25+ years experience. Join our community of leaders and changemakers." />
     <meta name="author" content="Innovators Serendipity Academy" />
+    <meta name="keywords" content="AI training, artificial intelligence courses, ethical leadership, innovation strategy, mastermind groups, professional development, prompt engineering, corporate innovation, sustainable business, leadership development, AI for non-technical professionals, executive education" />
 
-    <meta property="og:title" content="Innovators Serendipity Academy" />
-    <meta property="og:description" content="Join a powerful community of leaders, innovators, and changemakers ready to grow—together." />
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.innovators-serendipity.com/" />
+    <meta property="og:title" content="Innovators Serendipity Academy | AI, Ethics & Innovation Training" />
+    <meta property="og:description" content="EDUQUA-certified academy offering transformative courses in AI, ethical leadership, and innovation strategy. Join our 12-month mastermind groups and expert-led courses." />
+    <meta property="og:image" content="https://www.innovators-serendipity.com/assets/logo.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://www.innovators-serendipity.com/" />
+    <meta property="twitter:title" content="Innovators Serendipity Academy | AI, Ethics & Innovation Training" />
+    <meta property="twitter:description" content="EDUQUA-certified academy offering transformative courses in AI, ethical leadership, and innovation strategy. Join our community of leaders and changemakers." />
+    <meta property="twitter:image" content="https://www.innovators-serendipity.com/assets/logo.png" />
+
+    <!-- Additional SEO -->
+    <link rel="canonical" href="https://www.innovators-serendipity.com/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+
+    <!-- Structured Data for Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Innovators Serendipity Academy",
+      "url": "https://www.innovators-serendipity.com",
+      "logo": "https://www.innovators-serendipity.com/assets/logo.png",
+      "description": "EDUQUA-certified professional development academy offering transformative courses in AI adoption, ethical leadership, and innovation strategy, plus exclusive 12-month mastermind groups for leaders and changemakers.",
+      "founder": {
+        "@type": "Person",
+        "name": "Elisabeth Drzaic-Lang",
+        "jobTitle": "Founder & Head of Academy"
+      },
+      "sameAs": [
+        "https://innovators-serendipity-academy.circle.so/c/welcome/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Switzerland"
+      },
+      "areaServed": "Worldwide",
+      "teaches": [
+        "Artificial Intelligence",
+        "Ethical Leadership",
+        "Innovation Strategy",
+        "Prompt Engineering",
+        "Sustainable Business Practices"
+      ]
+    }
+    </script>
 
     <!-- Performance: hint connection to Butlerapp -->
     <link rel="preconnect" href="https://innovators-serendipity.butlerapp2.de" crossorigin>
     <link rel="dns-prefetch" href="//innovators-serendipity.butlerapp2.de">
 
-    <!-- Hotjar / Contentsquare -->
-    <script src="https://t.contentsquare.net/uxa/5116cd1a100be.js"></script>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDYWRM4RFF"></script>
+    <!-- Analytics & marketing tags: loaded ONLY after the visitor consents (see ConsentBanner.tsx) -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);} // eslint-disable-line
-      gtag('js', new Date());
-      // Default config; SPA route changes are tracked in App.tsx
-      gtag('config', 'G-SDYWRM4RFF');
-    </script>
+      (function () {
+        var KEY = 'isa-consent';
+        window.dataLayer = window.dataLayer || [];
+        // Stub so page code can call gtag() safely; queued events only reach Google after consent.
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-KT4849GV');</script>
-    <!-- End Google Tag Manager -->
+        var loaded = false;
+        function addScript(src, attrs) {
+          var el = document.createElement('script');
+          el.async = true; el.src = src;
+          if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
+          document.head.appendChild(el);
+        }
+
+        function loadTrackers() {
+          if (loaded) return; loaded = true;
+
+          // Contentsquare
+          addScript('https://t.contentsquare.net/uxa/5116cd1a100be.js');
+
+          // Microsoft Clarity
+          (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          })(window, document, 'clarity', 'script', 'vf8va532dx');
+
+          // Google Analytics 4 (SPA page views are sent from App.tsx)
+          addScript('https://www.googletagmanager.com/gtag/js?id=G-SDYWRM4RFF');
+          window.gtag('js', new Date());
+          // linker carries the session into ThriveCart checkout so page + checkout show as one journey
+          window.gtag('config', 'G-SDYWRM4RFF', { linker: { domains: ['innovators-serendipity-academy.thrivecart.com'] } });
+
+          // Google Tag Manager
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+            j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', 'GTM-KT4849GV');
+
+          // Meta Pixel
+          !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+            t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+          }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+          window.fbq('init', '896095772948728');
+          window.fbq('track', 'PageView');
+
+          // LinkedIn Insight
+          window._linkedin_partner_id = '8362132';
+          window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+          window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+          addScript('https://snap.licdn.com/li.lms-analytics/insight.min.js');
+        }
+
+        function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+        function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+        window.isaConsent = {
+          get: read,
+          accept: function () { write('granted'); loadTrackers(); window.dispatchEvent(new Event('isa-consent-change')); },
+          decline: function () {
+            var was = read();
+            write('denied');
+            // Already-loaded trackers can't be unloaded; reload so none run in this session.
+            if (was === 'granted' || loaded) window.location.reload();
+          },
+          reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} }
+        };
+
+        if (read() === 'granted') loadTrackers();
+      })();
+    </script>
   </head>
 
   <body>
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '896095772948728');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=896095772948728&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
-
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KT4849GV"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
     <div id="root"></div>
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
@@ -127,24 +210,5 @@
 
     <script type="module" src="/src/main.tsx"></script>
 
-    <!-- LinkedIn Insight Tag -->
-    <script type="text/javascript">
-    _linkedin_partner_id = "8362132";
-    window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-    window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-    </script><script type="text/javascript">
-    (function(l) {
-    if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
-    window.lintrk.q=[]}
-    var s = document.getElementsByTagName("script")[0];
-    var b = document.createElement("script");
-    b.type = "text/javascript";b.async = true;
-    b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-    s.parentNode.insertBefore(b, s);})(window.lintrk);
-    </script>
-    <noscript>
-    <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=8362132&fmt=gif" />
-    </noscript>
-    <!-- End LinkedIn Insight Tag -->
   </body>
 </html>

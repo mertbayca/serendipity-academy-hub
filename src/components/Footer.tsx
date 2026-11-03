@@ -1,3 +1,4 @@
+import { openConsentSettings } from '@/components/ConsentBanner';
 import React from 'react';
 
 const Footer = () => {
@@ -44,6 +45,7 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Programs</h4>
             <ul className="space-y-2">
               <li><a href="/ai-course" className="text-blue hover:text-blue-700 transition-colors">🚀 Featured Course: Be Inspired by AI</a></li>
+              <li><a href="/resilience-for-the-future" className="text-emerald-400 hover:text-emerald-300 transition-colors">Resilience for the Future</a></li>
               <li><a href="#mastermind" className="text-gray-400 hover:text-white transition-colors">Mastermind Groups</a></li>
               <li><a href="#learning-modules" className="text-gray-400 hover:text-white transition-colors">Learning Modules</a></li>
               <li><a href="#events" className="text-gray-400 hover:text-white transition-colors">Events</a></li>
@@ -66,7 +68,7 @@ const Footer = () => {
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="/datenschutz" className="text-gray-400 hover:text-white transition-colors text-sm">Datenschutz</a>
             <a href="/terms-of-service" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Cookie Policy</a>
+            <button type="button" onClick={openConsentSettings} className="text-gray-400 hover:text-white transition-colors text-sm">Cookie settings</button>
           </div>
         </div>
       </div>

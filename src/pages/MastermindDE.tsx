@@ -85,7 +85,7 @@ const MastermindDE = () => {
               <div className="flex items-center justify-center gap-3">
                 <Calendar className="w-5 h-5 text-purple-300" />
                 <div>
-                  <div className="text-white font-semibold text-sm">März 2026</div>
+                  <div className="text-white font-semibold text-sm">TBA</div>
                   <div className="text-xs text-gray-400">Startdatum</div>
                 </div>
               </div>
@@ -430,6 +430,67 @@ const MastermindDE = () => {
         </div>
       </section>
 
+      {/* SPEED FRAMEWORK SECTION */}
+      <section className="py-24 bg-gray-50">
+        <div className="container max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Das SPEED-Framework
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Alles, was wir in unseren Mastermind-Gruppen tun, basiert auf fünf miteinander verbundenen Prinzipien, die echtes Wachstum fördern.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {/* S - Safe Space */}
+            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">S</div>
+              <h3 className="text-xl font-bold mb-4">Safe Space</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                Der Raum, in dem ehrliches Denken stattfindet.
+              </p>
+            </div>
+
+            {/* P - Peers */}
+            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">P</div>
+              <h3 className="text-xl font-bold mb-4">Peers</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                Gleichgesinnte Führungskräfte, die deine Annahmen hinterfragen.
+              </p>
+            </div>
+
+            {/* E - Experiences */}
+            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">E</div>
+              <h3 className="text-xl font-bold mb-4">Erfahrungen</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                Herausfordernde Situationen verbunden mit strukturierter Reflexion.
+              </p>
+            </div>
+
+            {/* E - Exploring */}
+            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">E</div>
+              <h3 className="text-xl font-bold mb-4">Entwicklung</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                Die bewusste Arbeit, eine bessere Führungspersönlichkeit zu werden.
+              </p>
+            </div>
+
+            {/* D - Dedicated */}
+            <div className="col-span-2 md:col-span-1 bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
+              <div className="text-6xl font-bold mb-6 opacity-90">D</div>
+              <h3 className="text-xl font-bold mb-4">Dedication</h3>
+              <p className="text-blue-100 leading-relaxed text-sm">
+                Partner, die langfristig zum gemeinsamen Weg verpflichtet sind.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* JOURNEY TIMELINE - Linear Horizontal */}
       <section className="py-24 bg-gray-50 relative">
         {/* Background Image */}
@@ -751,7 +812,7 @@ const MastermindDE = () => {
               },
               {
                 q: "Wann startet die nächste Kohorte?",
-                a: "Wir starten neue Kohorten zweimal jährlich im März und September. Bewerbungen für März 2026 sind jetzt offen, mit Plätzen limitiert auf 20 Teilnehmer über 3 Gruppen."
+                a: "Wir starten zweimal jährlich eine neue Kohorte. Das Startdatum der nächsten Kohorte ist TBA, mit Plätzen limitiert auf 20 Teilnehmer über 3 Gruppen."
               }
             ].map((faq, index) => (
               <div key={index} className="bg-white rounded-2xl border-2 border-gray-100 overflow-hidden">
@@ -798,14 +859,14 @@ const MastermindDE = () => {
             Bereit, nicht mehr allein zu führen?
           </h2>
           <p className="text-2xl md:text-3xl mb-12 text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Bewerbungen schließen am 28. Februar 2026. Deine Transformation beginnt mit einem Gespräch.
+            Bewerbungen schließen am 31. Mai 2026. Deine Transformation beginnt mit einem Gespräch.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
             <Button
               size="lg"
               className="bg-white text-blue-600 hover:bg-gray-100 px-12 py-8 text-2xl font-bold shadow-2xl transition-all duration-300 group"
-              onClick={() => setIsFormOpen(true)}
+              onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSfOBFVAeOR1LOH8W7gii5E0V8fv_myycPkSLizkTrEN5N_wPA/viewform?usp=dialog', '_blank')}
             >
               Interesse anmelden
               <ArrowRight className="ml-3 w-7 h-7" />
@@ -814,10 +875,10 @@ const MastermindDE = () => {
               size="lg"
               variant="outline"
               className="bg-white/10 text-white border-2 border-white/30 hover:bg-white/20 px-12 py-8 text-2xl font-semibold backdrop-blur-sm"
-              onClick={() => window.location.href = 'mailto:office@innovators-serendipity.com?subject=Anfrage Kennenlerngespräch'}
+              onClick={() => setIsFormOpen(true)}
             >
               <MessageCircle className="mr-3 w-7 h-7" />
-              Kennenlerngespräch vereinbaren
+              Mehr Informationen anfordern
             </Button>
           </div>
 
