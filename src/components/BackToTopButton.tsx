@@ -22,7 +22,7 @@ const BackToTopButton: React.FC = () => {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-8 left-8 z-40 animate-fade-in">
+    <div className="back-to-top fixed bottom-8 left-8 z-40 animate-fade-in">
       <Button
         aria-label="Back to top"
         className={`rounded-full shadow-2xl bg-gradient-to-r from-gray-700 to-gray-900 hover:from-gray-800 hover:to-black text-white h-12 w-12 transition-all duration-300 ${

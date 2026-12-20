@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -100,46 +100,15 @@ const InnovationAuditGuide = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    document.title = 'The Innovation Audit: What Senior Leaders Need to Ask | Innovators Serendipity Academy';
-
-    const setMeta = (name: string, content: string, property?: boolean) => {
-      const attr = property ? 'property' : 'name';
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-
-    setMeta('description', 'A six-chapter audit framework for senior leaders. Uncover what is really limiting your organisation\'s innovation capability. Free guide from Innovators Serendipity Academy.');
-    setMeta('og:title', 'The Innovation Audit: What Senior Leaders Need to Ask, and Rarely Do', true);
-    setMeta('og:description', 'Six hard questions that reveal where your organisation\'s innovation capability is actually breaking down. Free leadership guide.', true);
-    setMeta('og:type', 'article', true);
-    setMeta('og:url', 'https://www.innovators-serendipity.com/resources/innovation-audit', true);
-
-    const jsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: 'The Innovation Audit: What Senior Leaders Need to Ask, and Rarely Do',
-      description: 'A six-chapter audit framework for senior leaders to uncover what is really limiting their organisation\'s innovation capability.',
-      publisher: { '@type': 'Organization', name: 'Innovators Serendipity Academy', url: 'https://www.innovators-serendipity.com' },
-      author: { '@type': 'Organization', name: 'Innovators Serendipity Academy' },
-      url: 'https://www.innovators-serendipity.com/resources/innovation-audit',
-    };
-
-    let script = document.querySelector('script[data-page="innovation-audit-guide"]') as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement('script');
-      script.setAttribute('type', 'application/ld+json');
-      script.setAttribute('data-page', 'innovation-audit-guide');
-      document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify(jsonLd);
-    return () => { script?.remove(); };
-  }, []);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'The Innovation Audit: What Senior Leaders Need to Ask, and Rarely Do',
+    description: 'A six-chapter audit framework for senior leaders to uncover what is really limiting their organisation\'s innovation capability.',
+    publisher: { '@type': 'Organization', name: 'Innovators Serendipity Academy', url: 'https://www.innovators-serendipity.com' },
+    author: { '@type': 'Organization', name: 'Innovators Serendipity Academy' },
+    url: 'https://www.innovators-serendipity.com/resources/innovation-audit',
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -159,6 +128,7 @@ const InnovationAuditGuide = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
 
       {/* Hero — two-column on large screens */}

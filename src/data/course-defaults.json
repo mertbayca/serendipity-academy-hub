@@ -1,0 +1,110 @@
+{
+  "resilience": {
+    "status": "open",
+    "price": 690,
+    "compareAt": 890,
+    "checkoutUrl": "https://innovators-serendipity-academy.thrivecart.com/resilience-for-the-future/",
+    "sessionPrice": null,
+    "sessions": [
+      {
+        "date": "2027-01-13",
+        "time": "17:00",
+        "checkoutUrl": ""
+      },
+      {
+        "date": "2027-01-20",
+        "time": "17:00",
+        "checkoutUrl": ""
+      },
+      {
+        "date": "2027-01-27",
+        "time": "17:00",
+        "checkoutUrl": ""
+      },
+      {
+        "date": "2027-02-03",
+        "time": "17:00",
+        "checkoutUrl": ""
+      }
+    ],
+    "teamPrice": 8500,
+    "customPrice": 12000
+  },
+  "innovation": {
+    "status": "open",
+    "price": 670,
+    "compareAt": null,
+    "checkoutUrl": "https://innovators-serendipity-academy.thrivecart.com/creating-innovation-momentum-jan-2027/",
+    "sessionPrice": 199,
+    "sessions": [
+      {
+        "date": "2027-01-14",
+        "time": "17:00",
+        "checkoutUrl": "https://innovators-serendipity-academy.thrivecart.com/creating-innovation-momentum-jan-2027-module-1/"
+      },
+      {
+        "date": "2027-01-21",
+        "time": "17:00",
+        "checkoutUrl": "https://innovators-serendipity-academy.thrivecart.com/creating-innovation-momentum-jan-2027-module-2/"
+      },
+      {
+        "date": "2027-01-28",
+        "time": "17:00",
+        "checkoutUrl": "https://innovators-serendipity-academy.thrivecart.com/creating-innovation-momentum-jan-2027-module-3/"
+      },
+      {
+        "date": "2027-02-04",
+        "time": "17:00",
+        "checkoutUrl": "https://innovators-serendipity-academy.thrivecart.com/creating-innovation-momentum-jan-2027-module-4/"
+      }
+    ]
+  },
+  "ai": {
+    "status": "waitlist",
+    "price": null,
+    "compareAt": null,
+    "checkoutUrl": "",
+    "sessionPrice": null,
+    "sessions": [
+      {
+        "date": "",
+        "time": "",
+        "checkoutUrl": ""
+      },
+      {
+        "date": "",
+        "time": "",
+        "checkoutUrl": ""
+      },
+      {
+        "date": "",
+        "time": "",
+        "checkoutUrl": ""
+      }
+    ]
+  },
+  "ethics": {
+    "status": "waitlist",
+    "price": null,
+    "compareAt": null,
+    "checkoutUrl": "",
+    "sessionPrice": null,
+    "sessions": [
+      {
+        "date": "",
+        "time": "",
+        "checkoutUrl": ""
+      },
+      {
+        "date": "",
+        "time": "",
+        "checkoutUrl": ""
+      },
+      {
+        "date": "",
+        "time": "",
+        "checkoutUrl": ""
+      }
+    ]
+  }
+}

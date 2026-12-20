@@ -117,8 +117,8 @@ const About = () => {
         <div className="container max-w-4xl text-center">
           <h2 className="text-3xl font-bold mb-8">Ready to Join the Movement?</h2>
           <div className="flex flex-col md:flex-row justify-center gap-4">
-            <Button className="bg-blue hover:bg-blue-dark text-white text-lg px-8 py-6" onClick={() => window.open('https://innovators-serendipity-academy.circle.so/c/welcome/', '_blank')}>
-              Join a Mastermind Group
+            <Button className="bg-blue hover:bg-blue-dark text-white text-lg px-8 py-6" asChild>
+              <a href="/mastermind">Discover ISA Mastermind</a>
             </Button>
             <Button className="bg-white border border-blue text-blue hover:bg-blue-50 text-lg px-8 py-6" onClick={() => window.open('https://innovators-serendipity-academy.circle.so/c/welcome/', '_blank')}>
               Learn More

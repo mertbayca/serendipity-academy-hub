@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { ArrowRight, Download, Loader2, CheckCircle } from 'lucide-react';
 
 const Blog = () => {
-  useEffect(() => {
-    document.title = 'Insights & Resources | Innovators Serendipity Academy';
-  }, []);
 
   const [notifyEmail, setNotifyEmail] = useState('');
   const [notifySubmitting, setNotifySubmitting] = useState(false);

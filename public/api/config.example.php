@@ -19,5 +19,9 @@ return [
     'thrivecart_secret' => 'your-thrivecart-secret-word',
     // Map ThriveCart product ID => settings. Create the Resilience product in ThriveCart, then fill this in.
     // Example: 90 => ['name' => 'Resilience for the Future: Founding Cohort', 'purchased_list_id' => 16, 'access_url' => ''],
+    // Add one line per product (full course and each single module). purchased_list_id 0 = welcome email and
+    // office notification are still sent, but the buyer is not added to a Brevo list.
     'thrivecart_products' => [],
+    // Brevo list for course waitlist sign-ups (api/course-waitlist.php). 0 = contact is still created, no list.
+    'brevo_course_waitlist_list_id' => 0,
 ];

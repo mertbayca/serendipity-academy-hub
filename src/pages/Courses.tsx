@@ -1,58 +1,69 @@
-import React from 'react';
-import { ArrowRight, CheckCircle2, Compass } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Globe2, Lock, Mail, Users } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Button } from '@/components/ui/button';
+import CourseCatalog from '@/components/booking/CourseCatalog';
+import ScheduleTable from '@/components/booking/ScheduleTable';
+
+const promises = [
+  { icon: Globe2, title: 'Live and online', text: 'Interactive sessions you can join from anywhere.' },
+  { icon: Users, title: 'Practitioners, not theorists', text: 'Taught by leaders who have done the work.' },
+  { icon: Lock, title: 'Simple, secure booking', text: 'Book in a minute with instant confirmation.' },
+];
 
 const Courses = () => {
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-amber-50 text-blue-900">
-      <Navbar />
-      <main className="pt-32 pb-20">
-        <section className="container max-w-4xl mx-auto px-6 mb-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Courses Overview</h1>
-          <p className="text-lg text-blue-800 max-w-3xl mx-auto leading-relaxed">
-            Browse the full catalogue of Innovators Serendipity Academy programs. Select any course below to view dates,
-            modules, and enrollment options directly through our booking partner.
-          </p>
-        </section>
 
-        <section className="container max-w-5xl mx-auto px-6">
-          <div className="mb-8 overflow-hidden rounded-3xl bg-[#103b35] text-white shadow-xl">
-            <div className="grid items-center gap-8 p-7 md:grid-cols-[1.25fr_0.75fr] md:p-10">
-              <div>
-                <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">New four-week programme</p>
-                <h2 className="mt-3 text-3xl font-black md:text-4xl">Resilience for the Future™</h2>
-                <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
-                  Four hours of live learning. Four weeks of experimentation. One personal resilience system you can
-                  continue using long after the programme ends.
-                </p>
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/80">
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-300" /> Founding cohort €690</span>
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-300" /> Assessment and profile included</span>
-                </div>
-                <Button asChild className="mt-7 rounded-full bg-amber-300 text-[#103b35] hover:bg-amber-200">
-                  <Link to="/resilience-for-the-future">Explore the programme <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
-              </div>
-              <Compass className="mx-auto hidden h-36 w-36 text-amber-300/80 md:block" strokeWidth={1.2} />
-            </div>
+  return (
+    <div className="min-h-screen bg-[#f7f5f0] text-slate-900">
+      <Navbar />
+      <main className="pb-24 pt-32">
+        <section className="container mx-auto max-w-6xl px-6">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-blue-700">Courses & programmes</p>
+            <h1 className="mt-4 text-4xl font-black leading-[1.05] md:text-6xl">
+              Live learning for people leading through change.
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600 md:text-xl">
+              Short, focused programmes on resilience, innovation, AI and ethical leadership. Practical from the first
+              session, built around your real challenges.
+            </p>
           </div>
 
-          <div className="w-full bg-white/90 backdrop-blur-xl border border-gray-100/70 rounded-3xl p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.05)]">
-            <div className="mb-6 text-left">
-              <h2 className="text-2xl font-semibold text-blue-900 mb-1">All Available Courses</h2>
-              <p className="text-sm text-gray-500">Powered by Butlerapp · Live updates refreshed automatically</p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {promises.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex gap-3 rounded-2xl bg-white/70 p-4">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
+                <div>
+                  <p className="font-semibold">{title}</p>
+                  <p className="text-sm text-slate-600">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="container mx-auto mt-12 max-w-6xl px-6">
+          <CourseCatalog lang="en" />
+        </section>
+
+        <section id="dates" className="container mx-auto mt-16 max-w-6xl scroll-mt-24 px-6">
+          <ScheduleTable lang="en" />
+        </section>
+
+        <section className="container mx-auto mt-16 max-w-6xl px-6">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-[#0b1f33] p-8 text-white md:flex-row md:items-center md:p-10">
+            <div>
+              <h2 className="text-2xl font-black md:text-3xl">Want this for your whole team?</h2>
+              <p className="mt-2 max-w-xl text-white/70">
+                Tell us what your team needs and we will discuss a private cohort shaped around your organisation's
+                challenges.
+              </p>
             </div>
-            <div className="websail">
-              <wscourselist
-                className="ws-element"
-                data-ftagsnot="intern"
-                data-columns="course,place,price,from,to,info,infolink,remaining,booklink"
-                data-fixed-columns="course,place,booklink"
-              ></wscourselist>
-            </div>
+            <a
+              href="mailto:office@innovators-serendipity.com?subject=Private%20team%20cohort"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-amber-300 px-6 py-3 font-bold text-[#0b1f33] transition hover:bg-amber-200"
+            >
+              <Mail className="h-4 w-4" /> Talk to us
+            </a>
           </div>
         </section>
       </main>

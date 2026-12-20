@@ -1,138 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-  <!-- Homepage -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- About Page -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/about</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Courses Overview -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/courses</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- AI Course -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/ai-course</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Ethics Course -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/ethics-course</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Stumbling Blocks Course -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/overcoming-innovation</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Mastermind Groups -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/mastermind</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- German Language Pages -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/de</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.innovators-serendipity.com/de/ai-course</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.innovators-serendipity.com/de/ethics-course</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.innovators-serendipity.com/overcoming-innovation/de</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.innovators-serendipity.com/de/about</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.innovators-serendipity.com/de/mastermind</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Human Resilience Assessment -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/resilience-assessment</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Resilience for the Future Course -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/resilience-for-the-future</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Resource: AI and People Guide -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/resources/ai-and-people</loc>
-    <lastmod>2026-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Resource: Innovation Audit Guide -->
-  <url>
-    <loc>https://www.innovators-serendipity.com/resources/innovation-audit</loc>
-    <lastmod>2026-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.innovators-serendipity.com/</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/de</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/about</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/de/about</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/courses</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/ai-course</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/ai-course/de</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/ethics-course</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/ethics-course/de</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/creating-innovation-momentum</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/creating-innovation-momentum/de</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/resilience-for-the-future</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/mastermind</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/mastermind/de</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/innovator-assessment</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/innovator-assessment/de</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/resilience-assessment</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/blog</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/resources/ai-and-people</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/resources/innovation-audit</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/events</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/datenschutz</loc></url>
+  <url><loc>https://www.innovators-serendipity.com/terms-of-service</loc></url>
 </urlset>

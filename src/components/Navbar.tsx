@@ -1,10 +1,12 @@
+import isaLogo from '../../assets/isalogo.png';
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import LanguageSwitcher from './LanguageSwitcher';
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const [isScrolled, setIsScrolled] = useState(!['/', '/de'].includes(location.pathname));
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isGrowthPathOpen, setIsGrowthPathOpen] = useState(false);
   const [isCoursesOpen, setIsCoursesOpen] = useState(false);
@@ -13,15 +15,15 @@ const Navbar = () => {
   const coursesDropdownRef = useRef<HTMLDivElement>(null);
   const insightsDropdownRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout>();
-  const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === '/';
   const isHomeDe = location.pathname === '/de';
   const isGermanContext =
-    isHomeDe ||
+    isHomeDe || location.pathname === '/innovator-assessment/de' || (location.pathname.startsWith('/mastermind') && location.pathname.replace(/\/$/, '').endsWith('/de')) ||
     location.pathname.startsWith('/de/') ||
     location.pathname.startsWith('/ai-course/de') ||
-    location.pathname.startsWith('/ethics-course/de');
+    location.pathname.startsWith('/ethics-course/de') ||
+    location.pathname.startsWith('/creating-innovation-momentum/de');
 
   useEffect(() => {
     // If not on either homepage, always use scrolled (white) navbar for contrast
@@ -75,23 +77,11 @@ const Navbar = () => {
     }, 300);
   };
 
-  // Scroll or navigate to mastermind section
-  const goToMastermind = () => {
-    if (isHome || isHomeDe) {
-      setIsGrowthPathOpen(false);
-      setIsMenuOpen(false);
-      setTimeout(() => {
-        const el = document.getElementById('mastermind');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 100);
-    } else {
-      navigate(isGermanContext ? '/de?scroll=mastermind' : '/?scroll=mastermind');
-      setIsGrowthPathOpen(false);
-      setIsMenuOpen(false);
-    }
-  };
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  const growthPath = isHome || isHomeDe ? '#growth-path' : (isGermanContext ? '/de' : '/') + '?scroll=growth-path';
 
   // Navigate to Why Now section
   const goToWhyNow = () => {
@@ -136,7 +126,7 @@ const Navbar = () => {
     setIsMenuOpen(false);
   };
 
-  const growthPathItems: Array<{title: string; href?: string; onClick?: () => void}> = isHomeDe ? [
+  const growthPathItems: Array<{title: string; href?: string; onClick?: () => void}> = isGermanContext ? [
     { title: "12-monatige Mastermind-Gruppen", href: "/mastermind/de" },
     { title: "Innovations-Lernmodule", onClick: () => goToSection('learning-modules') },
     { title: "Akademie-Events", onClick: () => goToSection('events') },
@@ -161,15 +151,24 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'}`}>
-      <div className="container mx-auto flex justify-between items-center">
-        <Link to={isGermanContext ? "/de" : "/"}>
-          <img src="/assets/isalogo.png" alt="Innovators Serendipity Academy Logo" className="h-10 w-auto" />
+    <nav onKeyDown={event => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        setIsGrowthPathOpen(false);
+        setIsCoursesOpen(false);
+        setIsInsightsOpen(false);
+      }
+    }} className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'}`}>
+      <div className="container mx-auto flex justify-between items-center gap-2 md:max-lg:px-3 lg:max-xl:px-5">
+        <Link className="shrink-0" to={isGermanContext ? "/de" : "/"}>
+          <img src={isaLogo} alt="Innovators Serendipity Academy Logo" className="h-10 w-auto md:max-lg:h-6 lg:max-xl:h-8" />
         </Link>
         
         {/* Mobile menu button */}
         <button 
-          className="md:hidden text-gray-700 focus:outline-none"
+          className="md:hidden text-gray-700"
+          aria-label={isGermanContext ? 'Menü' : 'Menu'}
+          aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -181,7 +180,7 @@ const Navbar = () => {
         </button>
         
         {/* Desktop navigation */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center space-x-2 text-xs lg:space-x-4 lg:text-sm xl:space-x-8 xl:text-base">
           <button onClick={goToWhyNow} className={`transition-colors hover:text-blue ${isScrolled ? 'text-gray-700' : 'text-white'}`}>{isGermanContext ? 'Warum jetzt' : 'Why Now'}</button>
           <button onClick={goToBenefits} className={`transition-colors hover:text-blue ${isScrolled ? 'text-gray-700' : 'text-white'}`}>{isGermanContext ? 'Vorteile' : 'Benefits'}</button>
           
@@ -189,12 +188,14 @@ const Navbar = () => {
           <div 
             ref={dropdownRef}
             className="relative"
+            onFocus={handleMouseEnter}
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setIsGrowthPathOpen(false); }}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
             <div className="flex items-center space-x-1">
               <a 
-                href="#growth-path"
+                href={growthPath}
                 className={`transition-colors hover:text-blue ${isScrolled ? 'text-gray-700' : 'text-white'}`}
               >
                 {isGermanContext ? 'Wachstumspfad' : 'Growth Path'}
@@ -257,6 +258,8 @@ const Navbar = () => {
           <div 
             ref={coursesDropdownRef}
             className="relative"
+            onFocus={handleCoursesMouseEnter}
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setIsCoursesOpen(false); }}
             onMouseEnter={handleCoursesMouseEnter}
             onMouseLeave={handleCoursesMouseLeave}
           >
@@ -306,13 +309,15 @@ const Navbar = () => {
           <div
             ref={insightsDropdownRef}
             className="relative"
+            onFocus={handleInsightsMouseEnter}
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setIsInsightsOpen(false); }}
             onMouseEnter={handleInsightsMouseEnter}
             onMouseLeave={handleInsightsMouseLeave}
           >
             <div className="flex items-center space-x-1">
-              <span className={`transition-colors hover:text-blue cursor-pointer ${isScrolled ? 'text-gray-700' : 'text-white'}`}>
+              <button type="button" aria-expanded={isInsightsOpen} onClick={() => setIsInsightsOpen(true)} className={`transition-colors hover:text-blue cursor-pointer ${isScrolled ? 'text-gray-700' : 'text-white'}`}>
                 {isGermanContext ? 'Einblicke' : 'Insights'}
-              </span>
+              </button>
               <svg
                 className={`w-4 h-4 transition-transform duration-200 ${isInsightsOpen ? 'rotate-180' : ''}`}
                 fill="none"
@@ -328,7 +333,7 @@ const Navbar = () => {
               <div className="absolute top-full left-0 w-64 bg-white rounded-lg shadow-lg py-2 z-50" style={{ marginTop: '0.5rem' }}>
                 <div className="absolute -top-4 left-0 w-full h-4" />
                 <Link
-                  to="/innovator-assessment"
+                  to={isGermanContext ? "/innovator-assessment/de" : "/innovator-assessment"}
                   className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue transition-colors"
                   onClick={() => setIsInsightsOpen(false)}
                 >
@@ -353,14 +358,14 @@ const Navbar = () => {
           </div>
 
           <a href={isGermanContext ? "/de/about" : "/about"} className={`transition-colors hover:text-blue ${isScrolled ? 'text-gray-700' : 'text-white'}`}>{isGermanContext ? 'Wer wir sind' : 'Who We Are'}</a>
-          <div className="flex items-center space-x-4">
+          <div className="flex shrink-0 items-center space-x-2 xl:space-x-4">
             <div className="hidden md:block"><LanguageSwitcher /></div>
             <a
               href="https://innovators-serendipity-academy.circle.so/c/welcome/"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button className="bg-blue hover:bg-blue-dark text-white">
+              <Button className="bg-blue hover:bg-blue-dark text-white md:max-lg:w-[148px] md:max-lg:whitespace-normal md:max-lg:text-balance md:max-lg:text-xs md:max-lg:leading-tight md:max-lg:px-1 lg:max-xl:px-2">
                 {isGermanContext ? 'Jetzt der Community beitreten' : 'Join Our Community Now'}
               </Button>
             </a>
@@ -369,14 +374,14 @@ const Navbar = () => {
       </div>
       
       {/* Mobile menu */}
-      <div className={`md:hidden overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen bg-white' : 'max-h-0'}`}>
+      <div className={`md:hidden ${isMenuOpen ? 'max-h-[calc(100dvh-56px)] overflow-y-auto bg-white' : 'hidden'}`}>
         <div className="container mx-auto py-4 flex flex-col space-y-4">
           <button onClick={goToWhyNow} className={`transition-colors hover:text-blue text-left ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}>{isGermanContext ? 'Warum jetzt' : 'Why Now'}</button>
           <button onClick={goToBenefits} className={`transition-colors hover:text-blue text-left ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}>{isGermanContext ? 'Vorteile' : 'Benefits'}</button>
           
           {/* Mobile Growth Path Items */}
           <div className="pl-4 border-l-2 border-gray-200">
-            <a href="#growth-path" className={`font-semibold mb-2 block ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}>{isGermanContext ? 'Wachstumspfad' : 'Growth Path'}</a>
+            <a href={growthPath} className={`font-semibold mb-2 block ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}>{isGermanContext ? 'Wachstumspfad' : 'Growth Path'}</a>
             {growthPathItems.map((item, index) => (
               item.href?.startsWith('/') ? (
                 <Link
@@ -437,7 +442,7 @@ const Navbar = () => {
               {isGermanContext ? 'Einblicke' : 'Insights'}
             </span>
             <Link
-              to="/innovator-assessment"
+              to={isGermanContext ? "/innovator-assessment/de" : "/innovator-assessment"}
               className={`block py-2 transition-colors hover:text-blue ${isMenuOpen ? 'text-gray-800' : (isScrolled ? 'text-gray-700' : 'text-white')}`}
               onClick={() => setIsMenuOpen(false)}
             >

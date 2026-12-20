@@ -1,3 +1,4 @@
+import meeting from '../../assets/e-master.jpg';
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -17,7 +18,7 @@ const MastermindSectionDE = () => {
 
         <div className="grid md:grid-cols-2 gap-12 items-start">
           <div>
-            <img src="./assets/e-master.jpg" alt="Mastermind-Gruppe" className="rounded-xl shadow-lg" />
+            <img src={meeting} alt="Mastermind-Gruppe" className="rounded-xl shadow-lg" />
           </div>
 
           <div>

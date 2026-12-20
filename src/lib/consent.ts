@@ -10,9 +10,10 @@ const granted = () => {
 };
 
 export const useConsentGranted = () => {
-  const [ok, setOk] = useState(granted);
+  const [ok, setOk] = useState(false);
   useEffect(() => {
     const update = () => setOk(granted());
+    update();
     window.addEventListener('isa-consent-change', update);
     return () => window.removeEventListener('isa-consent-change', update);
   }, []);

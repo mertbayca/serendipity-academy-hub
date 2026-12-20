@@ -3,14 +3,7 @@ import Navbar from '@/components/Navbar';
 import FooterDE from '@/components/FooterDE';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import { CheckCircle2, ArrowRight, BarChart3, TrendingUp, AlertCircle, Sparkles } from 'lucide-react';
-import { MastermindInterestForm } from '@/components/MastermindInterestForm';
 
 interface Question {
   id: string;
@@ -63,7 +56,6 @@ const questions: Question[] = [
 const InnovatorAssessmentDE = () => {
   const [currentStep, setCurrentStep] = useState<'intro' | 'assessment' | 'results'>('intro');
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [isFormOpen, setIsFormOpen] = useState(false);
 
   const handleAnswerChange = (questionId: string, value: number) => {
     setAnswers(prev => ({ ...prev, [questionId]: value }));
@@ -425,14 +417,14 @@ const InnovatorAssessmentDE = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Button
-                  onClick={() => setIsFormOpen(true)}
+                  onClick={() => window.location.href = '/mastermind/apply/de'}
                   className="bg-white text-blue-900 hover:bg-gray-100 px-10 py-6 text-lg rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
                 >
-                  Zu Mastermind-Gruppen Anmelden
+                  Gespräch anfragen
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
                 <Button
-                  onClick={() => window.location.href = '/de/mastermind'}
+                  onClick={() => window.location.href = '/mastermind/de'}
                   variant="outline"
                   className="border-2 border-white text-white hover:bg-white/10 px-10 py-6 text-lg rounded-full"
                 >
@@ -440,7 +432,7 @@ const InnovatorAssessmentDE = () => {
                 </Button>
               </div>
               <p className="text-sm text-blue-200 mt-6">
-                Begrenzte Plätze verfügbar • Laufende Anmeldung • Nächste Kohorte startet bald
+                20 Minuten zum Kennenlernen · Unverbindlich
               </p>
             </div>
           </div>
@@ -448,16 +440,6 @@ const InnovatorAssessmentDE = () => {
       )}
 
       <FooterDE />
-
-      {/* Interest Form Modal */}
-      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="sr-only">Interesse anmelden</DialogTitle>
-          </DialogHeader>
-          <MastermindInterestForm language="de" />
-        </DialogContent>
-      </Dialog>
     </div>
   );
 };

@@ -131,12 +131,7 @@ const ResilienceAssessment = () => {
   const [transitioning, setTransitioning] = useState(false);
 
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Human Resilience Assessment | Innovators Serendipity Academy';
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    return () => {
-      document.title = previousTitle;
-    };
   }, [step]);
 
   const currentQuestion = resilienceQuestions[questionIndex];

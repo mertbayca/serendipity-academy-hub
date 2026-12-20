@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -100,46 +100,15 @@ const AIPeopleGuide = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    document.title = 'AI and People: How to Decide Who Does What | Innovators Serendipity Academy';
-
-    const setMeta = (name: string, content: string, property?: boolean) => {
-      const attr = property ? 'property' : 'name';
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-
-    setMeta('description', 'A practical framework for senior leaders on where AI belongs in your work — and where it does not. Download the free guide from Innovators Serendipity Academy.');
-    setMeta('og:title', 'AI and People: How to Decide Who Does What', true);
-    setMeta('og:description', 'A practical framework for deciding where AI adds value and where it erodes it. Free leadership guide.', true);
-    setMeta('og:type', 'article', true);
-    setMeta('og:url', 'https://www.innovators-serendipity.com/resources/ai-and-people', true);
-
-    const jsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: 'AI and People: How to Decide Who Does What',
-      description: 'A practical framework for senior leaders on where AI belongs in your work and where it does not.',
-      publisher: { '@type': 'Organization', name: 'Innovators Serendipity Academy', url: 'https://www.innovators-serendipity.com' },
-      author: { '@type': 'Organization', name: 'Innovators Serendipity Academy' },
-      url: 'https://www.innovators-serendipity.com/resources/ai-and-people',
-    };
-
-    let script = document.querySelector('script[data-page="ai-people-guide"]') as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement('script');
-      script.setAttribute('type', 'application/ld+json');
-      script.setAttribute('data-page', 'ai-people-guide');
-      document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify(jsonLd);
-    return () => { script?.remove(); };
-  }, []);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'AI and People: How to Decide Who Does What',
+    description: 'A practical framework for senior leaders on where AI belongs in your work and where it does not.',
+    publisher: { '@type': 'Organization', name: 'Innovators Serendipity Academy', url: 'https://www.innovators-serendipity.com' },
+    author: { '@type': 'Organization', name: 'Innovators Serendipity Academy' },
+    url: 'https://www.innovators-serendipity.com/resources/ai-and-people',
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -159,6 +128,7 @@ const AIPeopleGuide = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
 
       {/* Hero — two-column on large screens */}

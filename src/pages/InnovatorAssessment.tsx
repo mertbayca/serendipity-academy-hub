@@ -632,10 +632,10 @@ const InnovatorAssessment = () => {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
-                  onClick={() => window.location.href = '/mastermind'}
+                  onClick={() => window.location.href = '/mastermind/apply'}
                   className="bg-white text-black hover:bg-gray-100 px-8 py-6 text-lg rounded-none font-semibold"
                 >
-                  Apply to a Mastermind Group
+                  Apply for a Circle
                 </Button>
                 <Button
                   onClick={() => window.location.href = '/mastermind'}

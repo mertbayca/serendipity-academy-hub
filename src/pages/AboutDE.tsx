@@ -33,7 +33,7 @@ const AboutDE = () => {
           <h2 className="text-3xl font-bold mb-8">Unsere Gründerin</h2>
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="md:w-1/3 flex justify-center">
-              <img src="./assets/elisabeth.png" alt="Elisabeth Drzaic-Lang" className="rounded-lg shadow-lg w-40 h-40 object-cover border-4 border-blue-100" />
+              <img src="/assets/elisabeth.png" alt="Elisabeth Drzaic-Lang" className="rounded-lg shadow-lg w-40 h-40 object-cover border-4 border-blue-100" />
             </div>
             <div className="md:w-2/3">
               <h3 className="text-2xl font-semibold mb-4">Elisabeth Drzaic-Lang</h3>
@@ -56,47 +56,47 @@ const AboutDE = () => {
             {[
               {
                 name: 'Christian Bennewitz',
-                img: './assets/christian.png',
+                img: '/assets/christian.png',
                 bio: `Christian Bennewitz verbindet strategische Weitsicht mit konkreter Wirkung. Als Senior Sales Leader bei Salesforce unterstützt er Unternehmen in Europa dabei, CRM und KI für menschlichere Kundenbeziehungen einzusetzen. Mit über 20 Jahren Erfahrung in digitaler Transformation setzt er auf wertebasierte Führung und nachhaltiges Wachstum.`
               },
               {
                 name: 'Raquel M. Katigbak',
-                img: './assets/raquel.png',
+                img: '/assets/raquel.png',
                 bio: `Co‑Founder & CEO von SUSI Tech und Gründerin von The AI Edge. 25+ Jahre Tech‑Leadership, klare Haltung und verantwortungsvolle Innovation – Raquel macht KI greifbar und anwendbar.`
               },
               {
                 name: 'Francesco "Frank" Pagano',
-                img: './assets/frank.png',
+                img: '/assets/frank.png',
                 bio: `Senior Partner bei JAKALA. MarTech‑Innovation, Storytelling und Strategie – Frank baut die Zukunft, er spricht nicht nur darüber.`
               },
               {
                 name: 'Uli Haist',
-                img: './assets/uli.png',
+                img: '/assets/uli.png',
                 bio: `Marken‑ und Innovationsstratege, u.a. P&G, Wrigley; heute Head of Strategy bei Logic Design Schweiz. Visionär und bodenständig zugleich.`
               },
               {
                 name: 'Karin Fuchs-Häseli',
-                img: './assets/karin.png',
+                img: '/assets/karin.png',
                 bio: `Gründerin von SunHeart Business Leaders. Verbindet Philosophie, Kultur und menschliches Potenzial für regenerative Führung.`
               },
               {
                 name: 'Costas Papaikonomou',
-                img: './assets/costas.png',
+                img: '/assets/costas.png',
                 bio: `Co‑Founder von Happen Group (heute Accenture). Provokateur, Investor, Autor – schafft Milliardenwerte durch Produktinnovation.`
               },
               {
                 name: 'Anna Schmidt',
-                img: './assets/anna.png',
+                img: '/assets/anna.png',
                 bio: `CEO von Career Partners International; Arbeits‑ und Organisationspsychologin. Fokus auf Resilienz, Verbindung und Entwicklung in Übergängen.`
               },
               {
                 name: 'Dr. Guenther Dobrauz-Saldapenna',
-                img: './assets/guenther.png',
+                img: '/assets/guenther.png',
                 bio: `VC‑Partner, Longevity‑Vordenker, Bestsellerautor. Investiert in Kreislaufwirtschaft; prägt die Zukunft von Arbeit und Technologie.`
               },
               {
                 name: 'Julie Smith',
-                img: './assets/julie.png',
+                img: '/assets/julie.png',
                 bio: `Karrierecoach aus London (PRESSUREVALVE). Sichtbar werden ohne Selbstdarstellung – klare, menschliche Entwicklung.`
               }
             ].map(expert => (
@@ -115,8 +115,8 @@ const AboutDE = () => {
         <div className="container max-w-4xl text-center">
           <h2 className="text-3xl font-bold mb-8">Bereit, dich anzuschließen?</h2>
           <div className="flex flex-col md:flex-row justify-center gap-4">
-            <Button className="bg-blue hover:bg-blue-dark text-white text-lg px-8 py-6" onClick={() => window.open('https://innovators-serendipity-academy.circle.so/c/welcome/', '_blank')}>
-              Einer Mastermind‑Gruppe beitreten
+            <Button className="bg-blue hover:bg-blue-dark text-white text-lg px-8 py-6" asChild>
+              <a href="/mastermind/de">ISA Mastermind entdecken</a>
             </Button>
             <Button className="bg-white border border-blue text-blue hover:bg-blue-50 text-lg px-8 py-6" onClick={() => window.open('https://innovators-serendipity-academy.circle.so/c/welcome/', '_blank')}>
               Mehr erfahren

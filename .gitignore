@@ -27,3 +27,9 @@ public/api/config.php
 *.njsproj
 *.sln
 *.sw?
+
+public/api/course-admin-hash.php
+public/api/course-editor-hashes.php
+isa-course-data/
+public/api/course-data/*
+!public/api/course-data/.htaccess

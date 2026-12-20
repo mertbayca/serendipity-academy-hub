@@ -1,3 +1,4 @@
+import meeting from '../../assets/e-master.jpg';
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -19,7 +20,7 @@ const MastermindSection = () => {
           {/* Left: Image */}
           <div>
             <img 
-              src="./assets/e-master.jpg"
+              src={meeting}
               alt="Mastermind group meeting"
               className="rounded-xl shadow-lg"
             />

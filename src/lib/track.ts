@@ -2,8 +2,16 @@
 // (GA4, Meta Pixel, Microsoft Clarity). Safe to call when a tool is blocked or missing.
 type Params = Record<string, string | number | boolean>;
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
 export const track = (event: string, params: Params = {}) => {
-  const w = window as any;
+  const w = window;
   try {
     if (typeof w.gtag === 'function') w.gtag('event', event, params);
     if (typeof w.clarity === 'function') w.clarity('event', event);
@@ -12,11 +20,12 @@ export const track = (event: string, params: Params = {}) => {
   }
 };
 
-export const trackCheckoutIntent = (params: Params = {}) => {
-  const w = window as any;
-  track('begin_checkout', { currency: 'EUR', value: 690, ...params });
+export const trackCheckoutIntent = (params: Params & { value: number }) => {
+  const w = window;
+  const { value } = params;
+  track('begin_checkout', { currency: 'EUR', ...params, value });
   try {
-    if (typeof w.fbq === 'function') w.fbq('track', 'InitiateCheckout', { currency: 'EUR', value: 690 });
+    if (typeof w.fbq === 'function') w.fbq('track', 'InitiateCheckout', { currency: 'EUR', value });
   } catch {
     /* ignore */
   }

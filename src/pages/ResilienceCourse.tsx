@@ -1,3 +1,4 @@
+import { useCourse } from '@/components/booking/useCourses';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -24,6 +25,8 @@ import { track, trackCheckoutIntent } from '@/lib/track';
 import ResilienceSystemWheel from '@/components/ResilienceSystemWheel';
 import { resilienceDimensions } from '@/data/resilienceAssessment';
 import elisabethPortrait from '../../assets/elisabeth-drzaic-lang.jpg';
+import WaitlistForm from '@/components/booking/WaitlistForm';
+import { cohortRange, formatSessionDate, getAvailability, bookingSchema, formatPrice, formatTimes, nextCohortText } from '@/data/courses';
 
 const modules = [
   {
@@ -105,14 +108,6 @@ const journey = [
   { label: 'After', title: 'Post-assessment & personal plan', icon: Route },
 ];
 
-const cohortDates = [
-  {
-    name: 'January 2027 founding cohort',
-    sessions: ['Wed 13 Jan', 'Wed 20 Jan', 'Wed 27 Jan', 'Wed 3 Feb'],
-    year: '2027',
-  },
-];
-
 const individualIncludes = [
   'Four live, interactive 60-minute sessions',
   'Human Resilience Assessment™ before and after the programme',
@@ -122,33 +117,44 @@ const individualIncludes = [
   'Personal Human Resilience Plan™',
 ];
 
-const interestEmail =
-  'mailto:office@innovators-serendipity.com?subject=Resilience%20for%20the%20Future%20%E2%80%94%20Founding%20Cohort';
-// ThriveCart hosted checkout for the founding cohort, e.g.
-// 'https://innovators-serendipity-academy.thrivecart.com/resilience-for-the-future/'.
-// While empty, the page falls back to the "register your interest" email.
-const FOUNDING_CHECKOUT_URL: string = 'https://innovators-serendipity-academy.thrivecart.com/resilience-for-the-future/';
-const hasCheckout = FOUNDING_CHECKOUT_URL !== '';
-const founderHref = hasCheckout ? FOUNDING_CHECKOUT_URL : interestEmail;
-const founderCta = hasCheckout ? 'Book January 2027 · €690' : 'Register your interest';
-
 const teamEmail =
   'mailto:office@innovators-serendipity.com?subject=Resilience%20for%20the%20Future%20%E2%80%94%20Team%20Cohort';
 
 const ResilienceCourse = () => {
+  const RESILIENCE = useCourse('resilience');
+  const AVAILABILITY = getAvailability(RESILIENCE);
+  const checkoutUrl = RESILIENCE.checkoutUrl ?? '';
+  const pending = RESILIENCE.status === 'pending';
+  const hasCheckout = AVAILABILITY.mode === 'open';
+  const COHORT_LABEL = AVAILABILITY.cohort?.label.en ?? '';
+  const COHORT_RHYTHM = AVAILABILITY.cohort?.rhythm.en ?? '';
+  const COHORT_RANGE = AVAILABILITY.cohort ? cohortRange(AVAILABILITY.cohort, 'en') : '';
+  const COHORT_SESSIONS = AVAILABILITY.cohort?.sessions ?? [];
+  const price = RESILIENCE.price?.amount;
+  const priceLabel = price ? formatPrice(price, 'en') : '';
+  const compareAt = RESILIENCE.price?.compareAt;
+  const closedLabel = nextCohortText(RESILIENCE, 'en');
+  const checkout = (cta: string) => { if (price) trackCheckoutIntent({ cta, item_id: 'resilience', value:price }); };
+  const bookingHref = hasCheckout ? checkoutUrl : '#pricing';
+  const bookingCta = hasCheckout ? `Book ${COHORT_LABEL} · ${priceLabel}` : 'Register your interest';
+
   const [openModule, setOpenModule] = useState(0);
 
+  // Links like /resilience-for-the-future#book come from the course catalogue.
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Resilience for the Future™ · January 2027 | Innovators Serendipity Academy';
-    return () => {
-      document.title = previousTitle;
-    };
+    if (window.location.hash === '#book') {
+      setTimeout(() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' }), 150);
+    }
   }, []);
+
 
   // Engagement signals: page view, scroll depth, and whether the pricing section was actually seen.
   useEffect(() => {
-    track('view_item', { item_id: 'resilience-founding-cohort', item_name: 'Resilience for the Future', currency: 'EUR', value: 690 });
+    if (pending) return;
+    track('view_item', { item_id: 'resilience', item_name: 'Resilience for the Future', ...(hasCheckout ? { currency:'EUR', value: price } : {}) });
+  }, [hasCheckout, price, pending]);
+
+  useEffect(() => {
 
     const marks = [25, 50, 75, 90];
     const fired = new Set<number>();
@@ -199,51 +205,13 @@ const ResilienceCourse = () => {
     },
     educationalLevel: 'Professional development',
     timeRequired: 'PT4H',
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      name: 'January 2027 founding cohort',
-      courseMode: 'Online',
-      startDate: '2027-01-13T17:00:00+01:00',
-      endDate: '2027-02-03T18:00:00+01:00',
-      courseSchedule: {
-        '@type': 'Schedule',
-        startDate: '2027-01-13',
-        endDate: '2027-02-03',
-        repeatFrequency: 'P1W',
-        repeatCount: 4,
-        byDay: 'https://schema.org/Wednesday',
-        startTime: '17:00:00',
-        endTime: '18:00:00',
-        scheduleTimezone: 'Europe/Zurich',
-      },
-      offers: {
-        '@type': 'Offer',
-        price: '690',
-        priceCurrency: 'EUR',
-        url: FOUNDING_CHECKOUT_URL,
-      },
-    },
+    ...bookingSchema(RESILIENCE),
     teaches: outcomes,
-    offers: [
-      {
-        '@type': 'Offer',
-        price: '690',
-        priceCurrency: 'EUR',
-        category: 'Founding Cohort',
-        availability: 'https://schema.org/LimitedAvailability',
-      },
-      {
-        '@type': 'Offer',
-        price: '890',
-        priceCurrency: 'EUR',
-        category: 'Standard individual price',
-      },
-    ],
   };
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#f7f4ed] text-[#102f3e]">
-      <script type="application/ld+json">{JSON.stringify(courseSchema)}</script>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }} />
       <Navbar />
 
       <main>
@@ -256,7 +224,7 @@ const ResilienceCourse = () => {
             <div>
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#2f7258]/20 bg-white/70 px-4 py-2 text-sm font-semibold tracking-wide text-[#2f7258] shadow-sm backdrop-blur">
                 <Sparkles className="h-4 w-4" />
-                January 2027 · Founding cohort
+                {hasCheckout ? COHORT_LABEL : 'Four-week live programme'}
               </div>
 
               <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-[#a46c2e]">
@@ -271,14 +239,14 @@ const ResilienceCourse = () => {
               </p>
 
               <div className="mt-6 border-l-2 border-[#39755b] pl-4 text-[#38545e]">
-                <p className="font-bold">13, 20 &amp; 27 January · 3 February 2027</p>
-                <p className="mt-1 text-sm">Wednesdays, 17:00–18:00 CET · Four live online sessions</p>
+                <p className="font-bold">{hasCheckout ? `Next cohort: ${COHORT_RANGE}` : closedLabel}</p>
+                <p className="mt-1 text-sm">{hasCheckout ? `${COHORT_RHYTHM} · ` : ''}Four live online sessions</p>
               </div>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button asChild size="lg" className="h-[3.25rem] rounded-full bg-[#245b45] px-7 text-white hover:bg-[#183f31]">
                   <a href="#pricing" onClick={() => track('resilience_cta_click', { cta: 'hero_primary' })}>
-                    {hasCheckout ? 'Book your January place' : 'See the founding cohort'} <ArrowRight className="ml-2 h-4 w-4" />
+                    {hasCheckout ? `Book your ${COHORT_LABEL} place` : pending ? 'Dates and registration' : 'Join the waitlist'} <ArrowRight className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
                 <Button
@@ -711,6 +679,7 @@ const ResilienceCourse = () => {
         </section>
 
         <section id="pricing" className="scroll-mt-24 bg-[#eaf0eb] py-20 md:py-28">
+          <span id="book" className="block scroll-mt-24" aria-hidden="true" />
           <div className="container mx-auto max-w-6xl px-6">
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#39755b]">Choose your format</p>
@@ -722,31 +691,51 @@ const ResilienceCourse = () => {
 
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
               <article className="relative overflow-hidden rounded-[2rem] border-2 border-[#2f7258] bg-white p-7 shadow-xl md:p-9">
-                <div className="absolute right-0 top-0 rounded-bl-2xl bg-[#2f7258] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white">
-                  Limited launch offer
-                </div>
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#39755b]">Founding cohort</p>
-                <div className="mt-5 flex items-end gap-3">
-                  <span className="text-5xl font-black text-[#102f3e]">€690</span>
-                  <span className="pb-1 text-[#65797f]">per participant</span>
-                </div>
-                <p className="mt-2 text-sm text-[#65797f]">
-                  First cohorts only · future standard price <span className="font-semibold text-[#425d66]">€890</span>
-                </p>
+                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#39755b]">Individual programme</p>
+                {hasCheckout && (
+                  <>
+                    <div className="mt-5 flex items-end gap-3">
+                      <span className="text-5xl font-black text-[#102f3e]">{priceLabel}</span>
+                      <span className="pb-1 text-[#65797f]">per participant</span>
+                    </div>
+                    {compareAt && (
+                      <p className="mt-2 text-sm text-[#65797f]">
+                        Regular price <span className="font-semibold text-[#425d66]">{formatPrice(compareAt, 'en')}</span>
+                      </p>
+                    )}
+                  </>
+                )}
                 <div className="mt-7 rounded-2xl bg-[#eef4f0] p-4">
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#39755b]">
-                    Live sessions · Wednesdays, 17:00–18:00 CET
+                    {hasCheckout ? `Next cohort · ${COHORT_RANGE}` : 'Next cohort'}
                   </p>
-                  <div className="mt-3 space-y-3">
-                    {cohortDates.map((cohort) => (
-                      <div key={cohort.name}>
-                        <p className="text-sm font-semibold text-[#173f51]">{cohort.name}</p>
-                        <p className="text-sm leading-relaxed text-[#425d66]">
-                          {cohort.sessions.join(' · ')} {cohort.year}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="mt-2 text-sm font-semibold text-[#173f51]">
+                    {hasCheckout ? `Four weekly live sessions · ${COHORT_RHYTHM}` : pending ? 'Four weekly live sessions' : `${closedLabel}. Join the waitlist to hear first.`}
+                  </p>
+                  {hasCheckout && COHORT_SESSIONS.length > 0 && (
+                    <ol className="mt-3 divide-y divide-[#2f7258]/10 rounded-xl bg-white text-sm">
+                      {COHORT_SESSIONS.map((session, index) => (
+                        <li key={session.date} className="flex items-center gap-3 px-3 py-2.5">
+                          <time
+                            dateTime={session.date}
+                            className="w-24 shrink-0 font-bold tabular-nums text-[#102f3e]"
+                          >
+                            {formatSessionDate(session.date, 'en', 'short')}
+                          </time>
+                          <span className="min-w-0 flex-1 text-[#425d66]">
+                            <span className="text-[#65797f]">Week {index + 1} · </span>
+                            {session.title.en}
+                            <small className="block">{formatTimes(session.times,'en',session.date)}</small>
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  {AVAILABILITY.weeksToStart ? (
+                    <p className="mt-1 text-sm text-[#425d66]">
+                      Starts in {AVAILABILITY.weeksToStart} {AVAILABILITY.weeksToStart === 1 ? 'week' : 'weeks'}
+                    </p>
+                  ) : null}
                 </div>
                 <div className="mt-7 space-y-3">
                   {individualIncludes.map((item) => (
@@ -756,16 +745,22 @@ const ResilienceCourse = () => {
                     </div>
                   ))}
                 </div>
-                <Button asChild size="lg" className="mt-8 w-full rounded-full bg-[#245b45] text-white hover:bg-[#183f31]">
-                  <a href={founderHref} onClick={() => (hasCheckout ? trackCheckoutIntent({ cta: 'pricing_card' }) : track('resilience_interest_click', { cta: 'pricing_card' }))}>{founderCta}</a>
-                </Button>
+                {hasCheckout ? (
+                  <Button asChild size="lg" className="mt-8 w-full rounded-full bg-[#245b45] text-white hover:bg-[#183f31]">
+                    <a href={bookingHref} onClick={() => checkout('pricing_card')}>{bookingCta}</a>
+                  </Button>
+                ) : (
+                  <div className="mt-8">
+                    {pending ? <a href="mailto:office@innovators-serendipity.com">office@innovators-serendipity.com</a> : <WaitlistForm courseId="resilience" lang="en" accent="#245b45" />}
+                  </div>
+                )}
                 {hasCheckout && (
                   <p className="mt-3 text-center text-xs font-semibold text-[#39755b]">
-                    Booking and payment via ThriveCart · January 2027 founding cohort
+                    Secure booking via ThriveCart · instant confirmation by email
                   </p>
                 )}
                 <p className="mt-4 text-xs leading-relaxed text-[#77878c]">
-                  Founding participants will be invited to provide detailed feedback. Testimonials and anonymised data
+                  Participants will be invited to provide detailed feedback. Testimonials and anonymised data
                   use will always require separate, explicit permission.
                 </p>
               </article>
@@ -773,7 +768,9 @@ const ResilienceCourse = () => {
               <article className="rounded-[2rem] bg-[#102f3e] p-7 text-white shadow-xl md:p-9">
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#e4b76b]">Private team cohort</p>
                 <div className="mt-5 flex items-end gap-3">
-                  <span className="text-5xl font-black">€8,500</span>
+                  <span className="text-5xl font-black">
+                    {RESILIENCE.teamPrice ? formatPrice(RESILIENCE.teamPrice, 'en') : 'On request'}
+                  </span>
                   <span className="pb-1 text-white/60">up to 10 people</span>
                 </div>
                 <p className="mt-2 text-sm text-white/60">A commercially clean cohort fee for intact teams</p>
@@ -795,7 +792,8 @@ const ResilienceCourse = () => {
                   <a href={teamEmail} onClick={() => track('resilience_team_enquiry', { cta: 'team_card' })}>Discuss a team cohort</a>
                 </Button>
                 <p className="mt-4 text-xs leading-relaxed text-white/50">
-                  Customisation, deeper team insights and leadership editions are scoped separately, typically from €12,000.
+                  Customisation, deeper team insights and leadership editions are scoped separately
+                  {RESILIENCE.customPrice ? ', typically from ' + formatPrice(RESILIENCE.customPrice, 'en') : ''}.
                 </p>
               </article>
             </div>
@@ -815,7 +813,7 @@ const ResilienceCourse = () => {
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="rounded-full bg-[#245b45] px-7 text-white hover:bg-[#183f31]">
-                <a href={founderHref} onClick={() => (hasCheckout ? trackCheckoutIntent({ cta: 'final_cta' }) : track('resilience_interest_click', { cta: 'final_cta' }))}>Join the January cohort <ArrowRight className="ml-2 h-4 w-4" /></a>
+                <a href={bookingHref} onClick={() => (hasCheckout ? checkout('final_cta') : track('resilience_interest_click', { cta: 'final_cta' }))}>{hasCheckout ? `Join the ${COHORT_LABEL} cohort` : pending ? 'Dates and registration' : 'Join the waitlist'} <ArrowRight className="ml-2 h-4 w-4" /></a>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full border-[#173f51]/20 bg-white px-7 text-[#173f51]">
                 <Link to="/resilience-assessment">Start with the assessment</Link>
@@ -828,7 +826,7 @@ const ResilienceCourse = () => {
       {hasCheckout && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#173f51]/10 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(16,47,62,0.08)] backdrop-blur md:hidden">
           <Button asChild size="lg" className="w-full rounded-full bg-[#245b45] text-white hover:bg-[#183f31]">
-            <a href={FOUNDING_CHECKOUT_URL} onClick={() => trackCheckoutIntent({ cta: 'mobile_bar' })}>Reserve your place · €690</a>
+            <a href={checkoutUrl} onClick={() => checkout('mobile_bar')}>Reserve your place · {priceLabel}</a>
           </Button>
         </div>
       )}

@@ -1,944 +1,325 @@
-import { useEffect, useState } from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import conversationLarge from '@/assets/mastermind/conversation-1800.webp';
+import conversationSmall from '@/assets/mastermind/conversation-900.webp';
+import tableLarge from '@/assets/mastermind/table-1600.webp';
+import tableSmall from '@/assets/mastermind/table-900.webp';
+import founderPortrait from '@/assets/mastermind/founder-740.webp';
+import founderAvatar from '@/assets/mastermind/founder-180.webp';
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { CheckCircle2, Users, Target, Lightbulb, TrendingUp, Calendar, Award, ArrowRight, ChevronDown, ChevronUp, MessageCircle, Brain, Quote, X } from 'lucide-react';
-import { MastermindFloatingButton } from '@/components/MastermindFloatingButton';
-import { MastermindInterestForm } from '@/components/MastermindInterestForm';
+  ArrowDown,
+  ArrowRight,
+  CalendarDays,
+  Check,
+  LockKeyhole,
+  MessagesSquare,
+  UserRoundCheck,
+  UsersRound,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import SiteFrame from '@/components/advisory/SiteFrame';
+import Year from '@/components/advisory/Year';
+import { EXAMPLE_CONTRIBUTORS, programme } from '@/components/advisory/programme';
+import { track } from '@/lib/track';
 
-const Mastermind = () => {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+const facts = [CalendarDays, UsersRound, MessagesSquare, UserRoundCheck];
+const totals = [12, 6, 12, 24];
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
+export default function Mastermind({ de = false }: { de?: boolean }) {
+  const t = programme(de);
+  const [topic, setTopic] = useState(0);
+  const { search } = useLocation();
+  const apply = (source: string) => (
+    <Button asChild size="lg" className="mm-button">
+      <Link
+        to={{ pathname: de ? '/mastermind/apply/de' : '/mastermind/apply', search }}
+        state={{ source }}
+        data-cta={source + '_apply_circle'}
+        onClick={() => track('mastermind_enquiry_open', { source, page_path: location.pathname })}
+      >
+        {t.apply}
+        <ArrowRight aria-hidden />
+      </Link>
+    </Button>
+  );
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-
-      {/* HERO SECTION */}
-      <section className="relative pt-32 pb-64 bg-gradient-to-br from-slate-900 via-gray-900 to-slate-800 text-white overflow-hidden">
-        {/* Background Image Overlay */}
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1920&q=80"
-            alt="Business meeting"
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        {/* Geometric Background Elements */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-500 rounded-full blur-3xl"></div>
-          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-purple-500 rounded-full blur-3xl"></div>
-        </div>
-
-        {/* Grid Pattern Overlay */}
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }}></div>
-
-        <div className="container max-w-7xl mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <Badge className="mb-6 bg-blue-500/20 text-blue-300 border-blue-400/30 hover:bg-blue-500/30 transition-all duration-300 px-4 py-1.5">
-              12-month Mastermind Groups
-            </Badge>
-
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-              Your Inner Circle for <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Outer Impact</span>
+    <SiteFrame de={de}>
+      <section id="hero" className="mm-hero mm-night">
+        <div className="mm-wrap mm-lead">
+          <div>
+            <p className="mm-label">ISA Mastermind</p>
+            <h1>
+              {de ? 'Dein persönlicher' : 'Your Personal'}{' '}
+              <span className="hero-text-gradient">{de ? 'Beirat.' : 'Advisory Circle.'}</span>
             </h1>
-
-            <p className="text-xl md:text-2xl mb-12 text-gray-300 leading-relaxed max-w-3xl mx-auto">
-              We bring together courageous professionals, innovators, and changemakers who want to grow. Our Mastermind Groups are small, diverse, and designed for real transformation in both business and life.
-            </p>
-
-            {/* Trust Bar */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
-              <div className="flex items-center justify-center gap-3">
-                <Award className="w-5 h-5 text-blue-300" />
-                <div>
-                  <div className="text-white font-semibold text-sm">EDUQUA Certified</div>
-                  <div className="text-xs text-gray-400">Swiss Quality</div>
-                </div>
-              </div>
-              <div className="flex items-center justify-center gap-3">
-                <Users className="w-5 h-5 text-indigo-300" />
-                <div>
-                  <div className="text-white font-semibold text-sm">6 Seats</div>
-                  <div className="text-xs text-gray-400">Per Group</div>
-                </div>
-              </div>
-              <div className="flex items-center justify-center gap-3">
-                <Calendar className="w-5 h-5 text-purple-300" />
-                <div>
-                  <div className="text-white font-semibold text-sm">TBA</div>
-                  <div className="text-xs text-gray-400">Start Date</div>
-                </div>
-              </div>
-              <div className="flex items-center justify-center gap-3">
-                <TrendingUp className="w-5 h-5 text-amber-300" />
-                <div>
-                  <div className="text-white font-semibold text-sm">12 Months</div>
-                  <div className="text-xs text-gray-400">Transformation</div>
-                </div>
-              </div>
+            <p className="mm-intro">{t.intro}</p>
+            <div className="mm-actions">
+              {apply('hero')}
+              <a href="#how-it-works" data-cta="hero_explore_how_it_works">
+                {de ? 'So funktioniert es' : 'Explore how it works'} <ArrowDown size={17} aria-hidden />
+              </a>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Wave */}
-        <div className="absolute bottom-0 left-0 right-0" style={{ marginBottom: '-1px' }}>
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full block">
-            <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="rgb(249, 250, 251)"/>
-          </svg>
-        </div>
-      </section>
-
-      {/* PROBLEM SECTION - Asymmetric Split Layout */}
-      <section className="py-24 bg-gray-50 relative" style={{ marginTop: '-1px' }}>
-        <div className="container max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left - Testimonial */}
-            <div className="relative">
-              <div className="absolute -top-6 -left-6 w-72 h-72 bg-blue-200 rounded-full opacity-20 blur-3xl"></div>
-              <div className="relative bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-12 shadow-2xl">
-                <Quote className="w-16 h-16 text-blue-400 mb-6" />
-                <blockquote className="text-2xl text-white font-medium leading-relaxed mb-6">
-                  "Breakthroughs don't happen in isolation. They happen when diverse perspectives come together in a space built for honesty"
-                </blockquote>
-                <div className="flex items-center gap-4">
-                  <img src="/assets/elisabeth.png" alt="Elisabeth Drzaic-Lang" className="w-16 h-16 rounded-full object-cover border-2 border-blue-400" />
-                  <div>
-                    <div className="text-white font-semibold">Elisabeth Drzaic-Lang</div>
-                    <div className="text-gray-400">Head of the Academy and Chair</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right - Content Column */}
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12">
-                A Trusted Space for Real Leadership Growth
-              </h2>
-
-              <div className="space-y-8">
-                <div className="flex gap-6">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center flex-shrink-0 shadow-lg">
-                    <Users className="w-7 h-7 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-3">Safe, Confidential Environment</h3>
-                    <p className="text-gray-600 leading-relaxed text-lg">
-                      A space for open dialogue, reflection, and real problem-solving. You meet regularly over 12 months, guided by experienced Chairs who know what it means to lead through change.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-6">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center flex-shrink-0 shadow-lg">
-                    <Target className="w-7 h-7 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-3">Work Through Real Challenges</h3>
-                    <p className="text-gray-600 leading-relaxed text-lg">
-                      Gain insights and accountability from your peers. Reflect deeply, get challenged constructively, and grow sustainably with leaders facing similar complexities.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-6">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-lg">
-                    <Lightbulb className="w-7 h-7 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-3">Individual Coaching Support</h3>
-                    <p className="text-gray-600 leading-relaxed text-lg">
-                      Between group sessions, your Chair offers individual coaching to help you apply your learnings directly to your leadership and business.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-10 p-6 bg-white rounded-2xl border-l-4 border-blue-500 shadow-lg">
-                <p className="text-xl text-gray-700 font-medium italic">
-                  Growth happens together. Join a circle designed for transformation, personally and professionally.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* IMPACT NUMBERS SECTION - Sophisticated Design */}
-      <section className="py-20 bg-white relative">
-        <div className="container max-w-6xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="text-6xl font-bold text-gray-900 mb-2">12</div>
-              <div className="text-sm uppercase tracking-wider text-gray-500 font-semibold">Group Sessions</div>
-            </div>
-            <div className="text-center">
-              <div className="text-6xl font-bold text-gray-900 mb-2">24</div>
-              <div className="text-sm uppercase tracking-wider text-gray-500 font-semibold">Hours of 1:1 Coaching</div>
-            </div>
-            <div className="text-center">
-              <div className="text-6xl font-bold text-gray-900 mb-2">∞</div>
-              <div className="text-sm uppercase tracking-wider text-gray-500 font-semibold">Alumni Network Access</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SOLUTION SECTION - Bento Grid Layout */}
-      <section className="py-24 bg-gray-50">
-        <div className="container max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              A Circle That Fits You. A Year That Transforms You.
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Mastermind Groups bring together 6 carefully matched professionals for 12 months of deep peer learning.
+            <p className="mm-hint">
+              {de
+                ? 'Zum Start ein persönliches Gespräch von 20 Minuten.'
+                : 'Start with a 20-minute personal conversation.'}
             </p>
           </div>
-
-          {/* Bento Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Large Card - Monthly Sessions */}
-            <div className="lg:col-span-2 bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl p-10 text-white shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-              <div className="relative">
-                <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mb-6">
-                  <Users className="w-8 h-8" />
-                </div>
-                <h3 className="text-3xl font-bold mb-3">Monthly Mastermind Workshop</h3>
-                <p className="text-xl text-blue-100 mb-6">1 session per month</p>
-                <ul className="space-y-3 text-lg">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 mt-0.5 flex-shrink-0" />
-                    <span>Work through your real challenges with your peer group</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 mt-0.5 flex-shrink-0" />
-                    <span>Get constructive feedback and fresh perspectives</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 mt-0.5 flex-shrink-0" />
-                    <span>Structured problem-solving with accountability</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Tall Card - 1:1 Coaching */}
-            <div className="lg:row-span-2 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl p-10 text-white shadow-2xl relative overflow-hidden">
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-              <div className="relative h-full flex flex-col">
-                <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mb-6">
-                  <MessageCircle className="w-8 h-8" />
-                </div>
-                <h3 className="text-3xl font-bold mb-3">1:1 Chair Coaching</h3>
-                <p className="text-xl text-indigo-100 mb-6">2 hours per month</p>
-                <ul className="space-y-3 text-lg flex-grow">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 mt-0.5 flex-shrink-0" />
-                    <span>Personal guidance before & after sessions</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 mt-0.5 flex-shrink-0" />
-                    <span>Confidential space for leadership challenges</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 mt-0.5 flex-shrink-0" />
-                    <span>Direct support applying insights</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Expert Sessions */}
-            <div className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl p-10 text-white shadow-2xl">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mb-6">
-                <Brain className="w-8 h-8" />
-              </div>
-              <h3 className="text-3xl font-bold mb-3">Expert Sessions</h3>
-              <p className="text-xl text-purple-100 mb-4">Quarterly</p>
-              <p className="text-lg leading-relaxed">
-                Learn from global innovators and thought leaders with cutting-edge frameworks.
-              </p>
-            </div>
-
-            {/* Alumni Network */}
-            <div className="bg-gradient-to-br from-amber-500 to-orange-500 rounded-3xl p-10 text-white shadow-2xl">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mb-6">
-                <Award className="w-8 h-8" />
-              </div>
-              <h3 className="text-3xl font-bold mb-3">Alumni Network</h3>
-              <p className="text-xl text-amber-100 mb-4">Lifelong</p>
-              <p className="text-lg leading-relaxed">
-                Join 200+ Academy Alumni with permanent network access.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DIFFERENTIATION SECTION - Comparison Table */}
-      <section className="py-24 bg-white">
-        <div className="container max-w-6xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              What Makes Our Mastermind Groups Different
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We've engineered every element for maximum impact
-            </p>
-          </div>
-
-          {/* Comparison Table */}
-          <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="bg-gradient-to-r from-slate-900 to-gray-900">
-                    <th className="px-8 py-6 text-left text-white font-bold text-lg">Feature</th>
-                    <th className="px-8 py-6 text-center text-white font-bold text-lg">Generic Programs</th>
-                    <th className="px-8 py-6 text-center bg-blue-600 text-white font-bold text-lg">ISA Mastermind</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200">
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-8 py-6">
-                      <div className="font-semibold text-gray-900 mb-1">Scientific Group Matching</div>
-                      <div className="text-sm text-gray-600">Using <span className="font-semibold text-blue-600">Principles You</span> (Ray Dalio) & Adam Grant research. We also match participants at similar points in their professional journey based on best practices</div>
-                    </td>
-                    <td className="px-8 py-6 text-center">
-                      <X className="w-6 h-6 text-red-500 mx-auto" />
-                    </td>
-                    <td className="px-8 py-6 text-center bg-blue-50">
-                      <CheckCircle2 className="w-6 h-6 text-green-600 mx-auto" />
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-8 py-6">
-                      <div className="font-semibold text-gray-900 mb-1">Innovation-Specific Focus</div>
-                      <div className="text-sm text-gray-600">Dedicated to innovation challenges, not generic leadership</div>
-                    </td>
-                    <td className="px-8 py-6 text-center">
-                      <X className="w-6 h-6 text-red-500 mx-auto" />
-                    </td>
-                    <td className="px-8 py-6 text-center bg-blue-50">
-                      <CheckCircle2 className="w-6 h-6 text-green-600 mx-auto" />
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-8 py-6">
-                      <div className="font-semibold text-gray-900 mb-1">Practitioner-Led Chairs</div>
-                      <div className="text-sm text-gray-600">Former C-suite executives & entrepreneurs, not consultants</div>
-                    </td>
-                    <td className="px-8 py-6 text-center">
-                      <div className="text-gray-400 text-sm">Sometimes</div>
-                    </td>
-                    <td className="px-8 py-6 text-center bg-blue-50">
-                      <CheckCircle2 className="w-6 h-6 text-green-600 mx-auto" />
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-8 py-6">
-                      <div className="font-semibold text-gray-900 mb-1">Individual 1:1 Coaching</div>
-                      <div className="text-sm text-gray-600">24 hours of personal coaching included</div>
-                    </td>
-                    <td className="px-8 py-6 text-center">
-                      <X className="w-6 h-6 text-red-500 mx-auto" />
-                    </td>
-                    <td className="px-8 py-6 text-center bg-blue-50">
-                      <CheckCircle2 className="w-6 h-6 text-green-600 mx-auto" />
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-8 py-6">
-                      <div className="font-semibold text-gray-900 mb-1">Psychological Safety Protocol</div>
-                      <div className="text-sm text-gray-600">Structured confidentiality & trust-building process</div>
-                    </td>
-                    <td className="px-8 py-6 text-center">
-                      <div className="text-gray-400 text-sm">Basic</div>
-                    </td>
-                    <td className="px-8 py-6 text-center bg-blue-50">
-                      <CheckCircle2 className="w-6 h-6 text-green-600 mx-auto" />
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-8 py-6">
-                      <div className="font-semibold text-gray-900 mb-1">EDUQUA Certification</div>
-                      <div className="text-sm text-gray-600">Swiss quality standard with recognized diploma</div>
-                    </td>
-                    <td className="px-8 py-6 text-center">
-                      <X className="w-6 h-6 text-red-500 mx-auto" />
-                    </td>
-                    <td className="px-8 py-6 text-center bg-blue-50">
-                      <CheckCircle2 className="w-6 h-6 text-green-600 mx-auto" />
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-8 py-6">
-                      <div className="font-semibold text-gray-900 mb-1">Lifelong Alumni Network</div>
-                      <div className="text-sm text-gray-600">200+ leaders, permanent access</div>
-                    </td>
-                    <td className="px-8 py-6 text-center">
-                      <div className="text-gray-400 text-sm">Limited</div>
-                    </td>
-                    <td className="px-8 py-6 text-center bg-blue-50">
-                      <CheckCircle2 className="w-6 h-6 text-green-600 mx-auto" />
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Principles You Callout */}
-          <div className="mt-12 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-10 border-2 border-blue-200">
-            <div className="flex items-start gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center flex-shrink-0">
-                <Brain className="w-8 h-8 text-white" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Scientific Matching Process</h3>
-                <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                  We match participants at similar stages in their professional journey to ensure shared context and relevant peer insights.
-                </p>
-                <p className="text-lg text-gray-700 leading-relaxed">
-                  Using <span className="font-bold text-blue-600">Principles You</span> and Adam Grant's research, we create groups with complementary thinking styles and aligned values.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SPEED FRAMEWORK SECTION */}
-      <section className="py-24 bg-gray-50">
-        <div className="container max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              The SPEED Framework
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Everything we do in our Mastermind Groups is built around five interconnected principles that drive real growth.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {/* S - Safe Space */}
-            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
-              <div className="text-6xl font-bold mb-6 opacity-90">S</div>
-              <h3 className="text-xl font-bold mb-4">Safe Space</h3>
-              <p className="text-blue-100 leading-relaxed text-sm">
-                The environment where honest thinking happens.
-              </p>
-            </div>
-
-            {/* P - Peers */}
-            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
-              <div className="text-6xl font-bold mb-6 opacity-90">P</div>
-              <h3 className="text-xl font-bold mb-4">Peers</h3>
-              <p className="text-blue-100 leading-relaxed text-sm">
-                Like-minded leaders who challenge your assumptions.
-              </p>
-            </div>
-
-            {/* E - Experiences */}
-            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
-              <div className="text-6xl font-bold mb-6 opacity-90">E</div>
-              <h3 className="text-xl font-bold mb-4">Experiences</h3>
-              <p className="text-blue-100 leading-relaxed text-sm">
-                Challenging situations paired with structured reflection.
-              </p>
-            </div>
-
-            {/* E - Exploring */}
-            <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
-              <div className="text-6xl font-bold mb-6 opacity-90">E</div>
-              <h3 className="text-xl font-bold mb-4">Exploring</h3>
-              <p className="text-blue-100 leading-relaxed text-sm">
-                The deliberate work of becoming a better leader.
-              </p>
-            </div>
-
-            {/* D - Dedicated */}
-            <div className="col-span-2 md:col-span-1 bg-blue-600 rounded-2xl p-8 text-white flex flex-col items-center text-center shadow-xl">
-              <div className="text-6xl font-bold mb-6 opacity-90">D</div>
-              <h3 className="text-xl font-bold mb-4">Dedicated</h3>
-              <p className="text-blue-100 leading-relaxed text-sm">
-                Partners committed to the journey over time.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* JOURNEY TIMELINE - Linear Horizontal */}
-      <section className="py-24 bg-gray-50 relative">
-        {/* Background Image */}
-        <div className="absolute inset-0 opacity-5">
-          <img
-            src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1920&q=80"
-            alt="Professional growth"
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <div className="container max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Your Path from Application to Alumni
-            </h2>
-          </div>
-
-          {/* Linear Timeline */}
-          <div className="relative max-w-6xl mx-auto">
-            {/* Connecting Line */}
-            <div className="hidden md:block absolute top-12 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 via-purple-500 to-amber-500"></div>
-
-            <div className="grid md:grid-cols-4 gap-8 relative">
-              {/* Step 1 */}
-              <div className="relative text-center">
-                <div className="bg-white rounded-2xl p-6 border-2 border-blue-500 shadow-xl mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">
-                    1
-                  </div>
-                  <div className="text-4xl mb-3">📝</div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Apply</h3>
-                  <p className="text-gray-600 text-sm">
-                    Submit your application
-                  </p>
-                </div>
-              </div>
-
-              {/* Step 2 */}
-              <div className="relative text-center">
-                <div className="bg-white rounded-2xl p-6 border-2 border-indigo-500 shadow-xl mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-500 flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">
-                    2
-                  </div>
-                  <div className="text-4xl mb-3">👥</div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Match</h3>
-                  <p className="text-gray-600 text-sm">
-                    Scientific group matching
-                  </p>
-                </div>
-              </div>
-
-              {/* Step 3 */}
-              <div className="relative text-center">
-                <div className="bg-white rounded-2xl p-6 border-2 border-purple-500 shadow-xl mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500 flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">
-                    3
-                  </div>
-                  <div className="text-4xl mb-3">🤝</div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Transform</h3>
-                  <p className="text-gray-600 text-sm">
-                    12-month journey
-                  </p>
-                </div>
-              </div>
-
-              {/* Step 4 */}
-              <div className="relative text-center">
-                <div className="bg-white rounded-2xl p-6 border-2 border-amber-500 shadow-xl mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500 flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">
-                    4
-                  </div>
-                  <div className="text-4xl mb-3">🎓</div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Graduate</h3>
-                  <p className="text-gray-600 text-sm">
-                    EDUQUA diploma & Alumni
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* WHO THIS IS FOR - Split Layout */}
-      <section className="py-24 bg-white">
-        <div className="container max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16">
-            {/* Left - Headline & Benefits */}
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12">
-                What You'll Experience
-              </h2>
-
-              <div className="space-y-6">
-                <div className="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-blue-500">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0">
-                      <Users className="w-6 h-6 text-blue-600" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">A Safe, Confidential Space</h3>
-                      <p className="text-gray-600">
-                        Share your real challenges without judgment. What's discussed in your Mastermind stays in your Mastermind, creating trust and psychological safety for honest, vulnerable conversations.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-indigo-500">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                      <MessageCircle className="w-6 h-6 text-indigo-600" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">Speak Freely About Work Challenges</h3>
-                      <p className="text-gray-600">
-                        Talk openly about the pressures, doubts, and tough decisions that come with leadership, without the politics or pretense that often exist in your organization.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-purple-500">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center flex-shrink-0">
-                      <CheckCircle2 className="w-6 h-6 text-purple-600" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">Peer Accountability That Works</h3>
-                      <p className="text-gray-600">
-                        Get constructive challenges and follow-through support from peers who genuinely care about your success, not performance reviews, but real accountability from trusted equals.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-amber-500">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
-                      <Lightbulb className="w-6 h-6 text-amber-600" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">Diverse Perspectives You Can Trust</h3>
-                      <p className="text-gray-600">
-                        Benefit from the collective wisdom of leaders from different industries, functions, and backgrounds, all carefully matched to complement your thinking style and challenge your blind spots.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right - Who It's For */}
-            <div className="lg:mt-20">
-              <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-3xl p-10 text-white shadow-2xl">
-                <h3 className="text-3xl font-bold mb-8">Who It's For</h3>
-                <p className="text-xl text-blue-100 mb-6">Leaders, founders, and innovators of all company sizes who:</p>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-4">
-                    <CheckCircle2 className="w-6 h-6 mt-1 flex-shrink-0" />
-                    <span className="text-lg">Are navigating change and complexity</span>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <CheckCircle2 className="w-6 h-6 mt-1 flex-shrink-0" />
-                    <span className="text-lg">Want to move from ideas to implementation</span>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <CheckCircle2 className="w-6 h-6 mt-1 flex-shrink-0" />
-                    <span className="text-lg">Seek accountability, reflection, and connection</span>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <CheckCircle2 className="w-6 h-6 mt-1 flex-shrink-0" />
-                    <span className="text-lg">Believe growth happens together</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CHAIRS SECTION - Image Grid */}
-      <section className="py-16 bg-gray-50 relative">
-        {/* Background Image */}
-        <div className="absolute inset-0 opacity-5">
-          <img
-            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1920&q=80"
-            alt="Leadership"
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <div className="container max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Meet Your Guides
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Our Chairs are carefully selected former executives and entrepreneurs who are motivated by giving back.
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            {/* Carousel - Full Width */}
-            <div className="relative h-[500px] flex items-center justify-center overflow-hidden">
-              {/* Curved horizon line */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1200 500" preserveAspectRatio="none">
-                <path
-                  d="M-200 250 Q 600 350, 1400 250"
-                  stroke="rgba(59, 130, 246, 0.3)"
-                  strokeWidth="3"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-              {/* First image - leftmost */}
-              <div className="absolute left-0 w-48 h-48 rounded-3xl overflow-hidden shadow-2xl z-10 transform -rotate-6">
-                <img src="/assets/frank.png" alt="Chair" className="w-full h-full object-cover" />
-              </div>
-
-              {/* Second image - left-center */}
-              <div className="absolute left-32 w-56 h-56 rounded-3xl overflow-hidden shadow-2xl z-20 transform -rotate-3">
-                <img src="/assets/costas.png" alt="Chair" className="w-full h-full object-cover" />
-              </div>
-
-              {/* Third image - center, largest (featured) */}
-              <div className="absolute left-1/2 -translate-x-1/2 w-72 h-72 rounded-3xl overflow-hidden shadow-2xl z-30">
-                <img src="/assets/elisabeth.png" alt="Chair" className="w-full h-full object-cover" />
-              </div>
-
-              {/* Fourth image - right-center */}
-              <div className="absolute right-32 w-56 h-56 rounded-3xl overflow-hidden shadow-2xl z-20 transform rotate-3">
-                <img src="/assets/guenther.png" alt="Chair" className="w-full h-full object-cover" />
-              </div>
-
-              {/* Fifth image - rightmost */}
-              <div className="absolute right-0 w-48 h-48 rounded-3xl overflow-hidden shadow-2xl z-10 transform rotate-6">
-                <img src="/assets/uli.png" alt="Chair" className="w-full h-full object-cover" />
-              </div>
-            </div>
-
-            {/* Content Below */}
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-white rounded-3xl p-10 border-2 border-gray-200 shadow-xl">
-                <h3 className="text-3xl font-bold text-gray-900 mb-8 text-center">Expert Leadership from Those Who've Been There</h3>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0">
-                      <CheckCircle2 className="w-5 h-5 text-white" />
-                    </div>
-                    <span className="text-gray-700 text-lg">Former C-suite executives and board members</span>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0">
-                      <CheckCircle2 className="w-5 h-5 text-white" />
-                    </div>
-                    <span className="text-gray-700 text-lg">Successful entrepreneurs with exit experience</span>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0">
-                      <CheckCircle2 className="w-5 h-5 text-white" />
-                    </div>
-                    <span className="text-gray-700 text-lg">Deep expertise in innovation and transformation</span>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0">
-                      <CheckCircle2 className="w-5 h-5 text-white" />
-                    </div>
-                    <span className="text-gray-700 text-lg">Motivated by giving back and creating impact</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ SECTION */}
-      <section className="py-24 bg-gray-50">
-        <div className="container max-w-4xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Common Questions
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {[
-              {
-                q: "How much time commitment is required?",
-                a: "6 hours per month minimum: 4 hours for group sessions (typically half-day format), 2 hours for 1:1 coaching. Plus informal homework and reflection between sessions."
-              },
-              {
-                q: "How are groups matched?",
-                a: "We use a multi-factor approach combining psychometric assessment (Principles You), innovation mindset evaluation, professional background, and a personal conversation with a Chair. Our goal is complementary thinking styles and aligned commitment."
-              },
-              {
-                q: "What if I can't attend a session?",
-                a: "Attendance is expected for all sessions—commitment is critical to group dynamics. In exceptional circumstances, we offer makeup sessions or remote participation options."
-              },
-              {
-                q: "Is this confidential?",
-                a: "Absolutely. What's shared in Mastermind Groups stays in Mastermind Groups. This is a foundational principle that enables honest, vulnerable conversations."
-              },
-              {
-                q: "What language are sessions conducted in?",
-                a: "We offer both English and German groups, plus bilingual options depending on group composition and preference."
-              },
-              {
-                q: "How is this different from executive coaching?",
-                a: "Executive coaching is 1:1 with a coach. Mastermind Groups add the power of peer learning—you benefit from multiple perspectives, diverse experiences, and mutual accountability. Plus you get 1:1 coaching alongside the group work."
-              },
-              {
-                q: "What's the ROI?",
-                a: "Members typically report: clearer strategic direction, faster decision-making, stronger leadership presence, reduced isolation, and concrete innovation outcomes. The real value is both tangible (better decisions, new initiatives) and intangible (confidence, perspective, network)."
-              },
-              {
-                q: "When does the next cohort start?",
-                a: "We launch two cohorts annually. The start date for the next cohort is TBA, with spots limited to 20 participants across 3 groups."
+          <figure>
+            <img
+              src={conversationLarge}
+              width="1800"
+              height="1013"
+              srcSet={`${conversationSmall} 900w, ${conversationLarge} 1800w`}
+              sizes="(max-width: 820px) 94vw, 42vw"
+              alt={
+                de
+                  ? 'Teilnehmende im Gespräch bei einer ISA-Veranstaltung'
+                  : 'Participants sharing a laugh during a discussion at an ISA event'
               }
-            ].map((faq, index) => (
-              <div key={index} className="bg-white rounded-2xl border-2 border-gray-100 overflow-hidden">
-                <button
-                  onClick={() => toggleFaq(index)}
-                  className="w-full px-8 py-6 flex items-center justify-between hover:bg-gray-50 transition-colors"
-                >
-                  <span className="text-lg font-semibold text-gray-900 text-left">{faq.q}</span>
-                  {openFaq === index ? (
-                    <ChevronUp className="w-6 h-6 text-blue-600 flex-shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-6 h-6 text-gray-400 flex-shrink-0" />
-                  )}
-                </button>
-                {openFaq === index && (
-                  <div className="px-8 pb-6 bg-gray-50">
-                    <p className="text-gray-600 leading-relaxed text-lg">{faq.a}</p>
-                  </div>
-                )}
+            />
+          </figure>
+          <dl className="mm-facts">
+            {facts.map((Icon, i) => (
+              <div key={t.facts[i]}>
+                <dt>
+                  <Icon aria-hidden />
+                  {t.facts[i]}
+                </dt>
+                <dd>{totals[i]}</dd>
               </div>
             ))}
+          </dl>
+        </div>
+      </section>
+
+      <section id="tension" className="mm-wrap mm-pad mm-columns">
+        <h2>
+          {de ? (
+            <>
+              Du triffst die Entscheidung. <span>Wer hinterfragt sie?</span>
+            </>
+          ) : (
+            <>
+              When the decision is yours, <span>who challenges your thinking?</span>
+            </>
+          )}
+        </h2>
+        <div>
+          <p>
+            {de
+              ? 'Dein Team erwartet Orientierung. Dein Unternehmen braucht Entscheidungen. Wo kannst du laut über die Fragen nachdenken, auf die du selbst noch keine Antwort hast?'
+              : 'Your team expects direction. Your organisation expects decisions. Your stakeholders expect confidence. Where do you take the questions you can’t answer yet?'}
+          </p>
+          <p>
+            {de
+              ? 'Dein persönlicher Beirat kennt deinen Alltag und ist unabhängig von deiner Organisation. Hier kannst du auch schwierige Annahmen prüfen.'
+              : 'Your Personal Advisory Circle knows your work and sits outside your organisation. You can think out loud with people who will question your assumptions.'}
+          </p>
+        </div>
+      </section>
+
+      <Year de={de} />
+
+      <section id="chair" className="mm-pad bg-slate-50">
+        <div className="mm-wrap">
+          <div className="mm-chair">
+            <img
+              loading="lazy"
+              src={founderPortrait}
+              width="740"
+              height="740"
+              alt="Elisabeth Drzaic-Lang"
+            />
+            <div>
+              <p className="mm-label">{de ? 'Dein Chair' : 'Your Chair'}</p>
+              <h2>{de ? 'Ein Chair für das ganze Jahr.' : 'One Chair. The whole journey.'}</h2>
+              <p>
+                {de
+                  ? 'Dein Chair stellt den Circle zusammen, schafft Vertrauen, moderiert jeden Deep Dive und coacht dich zweimal im Monat persönlich.'
+                  : 'Your Chair brings the Circle together, builds trust, facilitates every Deep Dive and coaches you privately twice a month. The same person follows your decisions from one month to the next.'}
+              </p>
+              <h3>Elisabeth Drzaic-Lang</h3>
+              <p>
+                {de
+                  ? 'Die ISA-Gründerin und Executive Coach kennt als ehemalige Global Marketing Director die Arbeit mit internationalen Marken. Im Erstgespräch klärt sie mit dir, welcher Chair und welcher Circle zu dir passen.'
+                  : 'ISA’s founder is an executive coach and former global marketing director with experience in consumer goods and luxury brands. In your first conversation, Elisabeth helps you explore which Chair and Circle would suit you.'}
+              </p>
+            </div>
+          </div>
+          <div className="mm-guests">
+            <h3>{de ? 'Fachwissen, wenn du es brauchst' : 'Expertise when it matters'}</h3>
+            <p>
+              {de
+                ? 'Je nach Thema und Verfügbarkeit kann dein Chair Fachleute aus dem ISA-Netzwerk einladen.'
+                : 'Your Chair can invite specialists from the ISA network when a question calls for it, subject to availability.'}
+            </p>
+            <ul>
+              {EXAMPLE_CONTRIBUTORS.map((person, i) => (
+                <li key={person.name}>
+                  <img loading="lazy" src={person.image} alt="" width="56" height="56" />
+                  <div>
+                    <strong>{person.name}</strong>
+                    <span>
+                      {de
+                        ? ['KI und Verantwortung', 'Innovation und Transformation', 'Ethik und Führung'][i]
+                        : person.domain}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="py-32 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white relative overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 opacity-10">
+      <section id="fit" className="mm-pad mm-wrap mm-columns">
+        <div>
+          <p className="mm-label">{de ? 'Für wen' : 'Who it’s for'}</p>
+          <h2>{de ? 'Passt der Circle zu dir?' : 'Is this your kind of room?'}</h2>
+          <p>
+            {de
+              ? 'Ob du ein Unternehmen gründest, einen Bereich leitest oder ein Team führst, entscheidend ist, was du einbringst.'
+              : 'You might be a founder, an executive or an experienced leader of a team or function. Your mindset matters more than your title.'}
+          </p>
+        </div>
+        <ul className="mm-list">
+          {t.fit.map((line) => (
+            <li key={line}>
+              <Check aria-hidden />
+              {line}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="curation" className="mm-pad mm-night">
+        <div className="mm-wrap mm-columns">
+          <div>
+            <p className="mm-label">{de ? 'Die Auswahl' : 'How we match'}</p>
+            <h2>{de ? 'Sechs Menschen. Nie zufällig.' : 'Six people. Never random.'}</h2>
+            <p>
+              {de
+                ? 'Wir besprechen Ziele, Erfahrung, zeitliche Verfügbarkeit und mögliche Interessenkonflikte. Mit PrinciplesYou lernen wir deine Denkweise kennen und bringen Menschen zusammen, die sich ergänzen.'
+                : 'We discuss your goals, experience, time commitment and potential competitive conflicts. PrinciplesYou helps us understand how you think and find peers whose perspectives complement yours.'}
+            </p>
+            <div className="mm-confidential">
+              <LockKeyhole aria-hidden />
+              <p>
+                {de
+                  ? 'Alle Mitglieder verpflichten sich zur Vertraulichkeit. Persönliche und betriebliche Informationen bleiben im Circle, sofern nichts anderes ausdrücklich vereinbart ist.'
+                  : 'Every member commits to confidentiality. Personal and organisational information stays within the Circle unless explicitly agreed otherwise.'}
+              </p>
+            </div>
+          </div>
           <img
-            src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1920&q=80"
-            alt="Success"
-            className="w-full h-full object-cover"
+            loading="lazy"
+            className="mm-table"
+            src={tableLarge}
+            width="1600"
+            height="900"
+            srcSet={`${tableSmall} 900w, ${tableLarge} 1600w`}
+            sizes="(max-width: 820px) 94vw, 45vw"
+            alt={
+              de
+                ? 'Austausch am Tisch bei einer ISA-Veranstaltung'
+                : 'A roundtable discussion at an ISA gathering'
+            }
           />
         </div>
-
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-        </div>
-
-        <div className="container max-w-5xl mx-auto px-6 text-center relative z-10">
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8">
-            Ready to Stop Leading Alone?
-          </h2>
-          <p className="text-2xl md:text-3xl mb-12 text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Applications close May 31, 2026. Your transformation starts with a conversation.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
-            <Button
-              size="lg"
-              className="bg-white text-blue-600 hover:bg-gray-100 px-12 py-8 text-2xl font-bold shadow-2xl transition-all duration-300 group"
-              onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSfOBFVAeOR1LOH8W7gii5E0V8fv_myycPkSLizkTrEN5N_wPA/viewform?usp=dialog', '_blank')}
-            >
-              Apply for the Next Cohort
-              <ArrowRight className="ml-3 w-7 h-7" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="bg-white/10 text-white border-2 border-white/30 hover:bg-white/20 px-12 py-8 text-2xl font-semibold backdrop-blur-sm"
-              onClick={() => setIsFormOpen(true)}
-            >
-              <MessageCircle className="mr-3 w-7 h-7" />
-              Request more information
-            </Button>
-          </div>
-
-          <div className="flex flex-wrap justify-center items-center gap-8 text-blue-100 mb-8">
-            <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6" />
-              <span className="text-lg">No obligation</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6" />
-              <span className="text-lg">48-hour response</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6" />
-              <span className="text-lg">Rolling admissions</span>
-            </div>
-          </div>
-
-          <p className="text-lg text-blue-100">
-            Or email us at <a href="mailto:office@innovators-serendipity.com" className="text-white font-semibold underline hover:text-blue-200 transition-colors">office@innovators-serendipity.com</a> to get all your questions answered.
-          </p>
-        </div>
       </section>
 
-      {/* CLOSING */}
-      <section className="py-24 bg-white">
-        <div className="container max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
-            Ready to Join?
-          </h2>
-          <p className="text-2xl text-gray-600 leading-relaxed mb-6">
-            Spots are limited — because depth requires space.
-          </p>
-          <p className="text-2xl font-semibold text-gray-900 mb-12">
-            Commit for one year. Transform forever.
-          </p>
-          <div className="inline-block px-8 py-4 bg-gradient-to-r from-blue-100 to-indigo-100 rounded-2xl border-2 border-blue-200">
-            <p className="text-xl text-gray-900 font-semibold">
-              You'll have a community that continues to challenge and support you long after the program ends.
-            </p>
+      <section id="curriculum" className="mm-wrap mm-pad mm-center">
+        <p className="mm-label">{de ? 'Beispielfragen' : 'Inside a Deep Dive'}</p>
+        <h2>{de ? 'Deine Fragen bestimmen die Agenda.' : 'Your real questions become the curriculum.'}</h2>
+        <p>
+          {de
+            ? 'Es gibt keinen festen Lehrplan. Wähle ein Thema und entdecke eine Frage für deinen Circle.'
+            : 'There’s no fixed syllabus. Choose a topic to see a question you could bring to the Circle.'}
+        </p>
+        <div className="mm-topics" role="group" aria-label={de ? 'Themen' : 'Topics'}>
+          {t.cases.map(([name], i) => (
+            <button type="button" key={name} aria-pressed={i === topic} onClick={() => setTopic(i)}>
+              {name}
+            </button>
+          ))}
+        </div>
+        <blockquote aria-live="polite">
+          {de ? '„' : '“'}
+          {t.cases[topic][1]}
+          {de ? '“' : '”'}
+        </blockquote>
+      </section>
+
+      <section id="investment" className="mm-pad bg-slate-50">
+        <div className="mm-wrap">
+          <div className="mm-center">
+            <p className="mm-label">{de ? 'Investition' : 'Investment'}</p>
+            <h2>{de ? 'Was ist eine bessere Entscheidung wert?' : 'What is one better decision worth?'}</h2>
+          </div>
+          <div className="mm-offer">
+            <div className="mm-night">
+              <h3>Founding Circle</h3>
+              <p>{de ? 'Geplanter Preis für 12 Monate' : 'Proposed rate for 12 months'}</p>
+              <strong>{t.price}</strong>
+              <p>{de ? 'pro Person · maximal sechs Plätze' : 'per person · up to six places'}</p>
+              <p>
+                {de ? 'Geplanter regulärer Preis' : 'Planned future rate'} · {t.future}
+              </p>
+              {apply('investment')}
+            </div>
+            <div>
+              <h3>{de ? 'Dein Jahr im Circle' : 'What your year includes'}</h3>
+              <ul className="mm-list">
+                {t.included.map((item) => (
+                  <li key={item}>
+                    <Check aria-hidden />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                {de
+                  ? 'Wir klären Termine, Steuern, Reiseaufwand und Zahlungsbedingungen vor deiner Zusage.'
+                  : 'We confirm dates, tax, travel costs and payment terms before you commit.'}
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Interest Form Modal */}
-      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="sr-only">Register Your Interest</DialogTitle>
-          </DialogHeader>
-          <MastermindInterestForm language="en" />
-        </DialogContent>
-      </Dialog>
+      <section id="personal-invitation" className="mm-pad mm-wrap mm-center">
+        <img
+          loading="lazy"
+          src={founderAvatar}
+          width="88"
+          height="88"
+          className="rounded-full mx-auto mb-6"
+          alt="Elisabeth Drzaic-Lang"
+        />
+        <h2>{de ? 'Noch unsicher?' : 'Not sure if this is your room?'}</h2>
+        <p>
+          {de
+            ? 'Erzähl mir, was dich gerade beschäftigt. In 20 Minuten finden wir gemeinsam heraus, ob der Circle zu dir passt. Ganz unverbindlich.'
+            : 'Tell me what you’re navigating. Ask every question you have. Let’s take 20 minutes to explore whether the Circle feels right for you. No pitch. No obligation.'}
+        </p>
+        <strong className="block mt-4 mb-7">Elisabeth Drzaic-Lang</strong>
+        {apply('invitation')}
+      </section>
 
-      {/* Floating Apply Button */}
-      <MastermindFloatingButton language="en" />
-
-      <Footer />
-    </div>
+      <section id="faq" className="mm-wrap mm-pad mm-faq">
+        <h2>{de ? 'Häufige Fragen' : 'Frequently asked questions'}</h2>
+        <Accordion type="single" collapsible>
+          {t.faq.map(({ q, a }, index) => (
+            <AccordionItem key={q} value={String(index)}>
+              <AccordionTrigger className="text-left font-semibold gap-4 py-5">{q}</AccordionTrigger>
+              <AccordionContent className="text-base leading-relaxed text-slate-600">{a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+    </SiteFrame>
   );
-};
-
-export default Mastermind;
+}
